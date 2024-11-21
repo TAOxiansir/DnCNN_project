@@ -1,0 +1,1781 @@
+24-11-20 21:32:02.267 :   task: dncnn25
+  model: plain
+  gpu_ids: [0]
+  scale: 1
+  n_channels: 1
+  merge_bn: True
+  merge_bn_startpoint: 400000
+  path:[
+    root: denoising
+    pretrained_netG: None
+    task: denoising/dncnn25
+    log: denoising/dncnn25
+    options: denoising/dncnn25/options
+    models: denoising/dncnn25/models
+    images: denoising/dncnn25/images
+  ]
+  datasets:[
+    train:[
+      name: train_dataset
+      dataset_type: dncnn
+      dataroot_H: trainsets/trainH
+      dataroot_L: None
+      H_size: 40
+      sigma: 25
+      sigma_test: 25
+      dataloader_shuffle: True
+      dataloader_num_workers: 8
+      dataloader_batch_size: 64
+      phase: train
+      scale: 1
+      n_channels: 1
+    ]
+    test:[
+      name: test_dataset
+      dataset_type: dncnn
+      dataroot_H: testsets/bsd68
+      dataroot_L: None
+      sigma: 25
+      sigma_test: 25
+      phase: test
+      scale: 1
+      n_channels: 1
+    ]
+  ]
+  netG:[
+    net_type: dncnn
+    in_nc: 1
+    out_nc: 1
+    nc: 64
+    nb: 17
+    gc: 32
+    ng: 2
+    reduction: 16
+    act_mode: BR
+    upsample_mode: convtranspose
+    downsample_mode: strideconv
+    init_type: orthogonal
+    init_bn_type: uniform
+    init_gain: 0.2
+    scale: 1
+  ]
+  train:[
+    G_lossfn_type: l1
+    G_lossfn_weight: 1.0
+    G_optimizer_type: adam
+    G_optimizer_lr: 0.0001
+    G_optimizer_clipgrad: None
+    G_scheduler_type: MultiStepLR
+    G_scheduler_milestones: [200000, 400000, 600000, 800000, 1000000, 2000000]
+    G_scheduler_gamma: 0.5
+    G_regularizer_orthstep: None
+    G_regularizer_clipstep: None
+    checkpoint_test: 5000
+    checkpoint_save: 5000
+    checkpoint_print: 200
+    F_feature_layer: 34
+    F_weights: 1.0
+    F_lossfn_type: l1
+    F_use_input_norm: True
+    F_use_range_norm: False
+    G_optimizer_betas: [0.9, 0.999]
+    G_scheduler_restart_weights: 1
+    G_optimizer_wd: 0
+    G_optimizer_reuse: False
+    G_param_strict: True
+    E_param_strict: True
+    E_decay: 0
+  ]
+  opt_path: options/train_dncnn.json
+  is_train: True
+  find_unused_parameters: False
+  use_static_graph: False
+  dist: False
+  num_gpu: 1
+
+24-11-20 21:32:02.267 : Random seed: 6641
+24-11-20 21:32:02.268 : Number of train images: 68, iters: 2
+24-11-20 21:32:20.727 :   task: dncnn25
+  model: plain
+  gpu_ids: [0]
+  scale: 1
+  n_channels: 1
+  merge_bn: True
+  merge_bn_startpoint: 400000
+  path:[
+    root: denoising
+    pretrained_netG: None
+    task: denoising/dncnn25
+    log: denoising/dncnn25
+    options: denoising/dncnn25/options
+    models: denoising/dncnn25/models
+    images: denoising/dncnn25/images
+  ]
+  datasets:[
+    train:[
+      name: train_dataset
+      dataset_type: dncnn
+      dataroot_H: trainsets/trainH
+      dataroot_L: None
+      H_size: 40
+      sigma: 25
+      sigma_test: 25
+      dataloader_shuffle: True
+      dataloader_num_workers: 8
+      dataloader_batch_size: 64
+      phase: train
+      scale: 1
+      n_channels: 1
+    ]
+    test:[
+      name: test_dataset
+      dataset_type: dncnn
+      dataroot_H: testsets/bsd68
+      dataroot_L: None
+      sigma: 25
+      sigma_test: 25
+      phase: test
+      scale: 1
+      n_channels: 1
+    ]
+  ]
+  netG:[
+    net_type: dncnn
+    in_nc: 1
+    out_nc: 1
+    nc: 64
+    nb: 17
+    gc: 32
+    ng: 2
+    reduction: 16
+    act_mode: BR
+    upsample_mode: convtranspose
+    downsample_mode: strideconv
+    init_type: orthogonal
+    init_bn_type: uniform
+    init_gain: 0.2
+    scale: 1
+  ]
+  train:[
+    G_lossfn_type: l1
+    G_lossfn_weight: 1.0
+    G_optimizer_type: adam
+    G_optimizer_lr: 0.0001
+    G_optimizer_clipgrad: None
+    G_scheduler_type: MultiStepLR
+    G_scheduler_milestones: [200000, 400000, 600000, 800000, 1000000, 2000000]
+    G_scheduler_gamma: 0.5
+    G_regularizer_orthstep: None
+    G_regularizer_clipstep: None
+    checkpoint_test: 5000
+    checkpoint_save: 5000
+    checkpoint_print: 200
+    F_feature_layer: 34
+    F_weights: 1.0
+    F_lossfn_type: l1
+    F_use_input_norm: True
+    F_use_range_norm: False
+    G_optimizer_betas: [0.9, 0.999]
+    G_scheduler_restart_weights: 1
+    G_optimizer_wd: 0
+    G_optimizer_reuse: False
+    G_param_strict: True
+    E_param_strict: True
+    E_decay: 0
+  ]
+  opt_path: options/train_dncnn.json
+  is_train: True
+  find_unused_parameters: False
+  use_static_graph: False
+  dist: False
+  num_gpu: 1
+
+24-11-20 21:32:20.728 : Random seed: 4394
+24-11-20 21:32:20.729 : Number of train images: 68, iters: 2
+24-11-20 21:32:33.977 :   task: dncnn25
+  model: plain
+  gpu_ids: [0]
+  scale: 1
+  n_channels: 1
+  merge_bn: True
+  merge_bn_startpoint: 400000
+  path:[
+    root: denoising
+    pretrained_netG: None
+    task: denoising/dncnn25
+    log: denoising/dncnn25
+    options: denoising/dncnn25/options
+    models: denoising/dncnn25/models
+    images: denoising/dncnn25/images
+  ]
+  datasets:[
+    train:[
+      name: train_dataset
+      dataset_type: dncnn
+      dataroot_H: trainsets/trainH
+      dataroot_L: None
+      H_size: 40
+      sigma: 25
+      sigma_test: 25
+      dataloader_shuffle: True
+      dataloader_num_workers: 8
+      dataloader_batch_size: 64
+      phase: train
+      scale: 1
+      n_channels: 1
+    ]
+    test:[
+      name: test_dataset
+      dataset_type: dncnn
+      dataroot_H: testsets/bsd68
+      dataroot_L: None
+      sigma: 25
+      sigma_test: 25
+      phase: test
+      scale: 1
+      n_channels: 1
+    ]
+  ]
+  netG:[
+    net_type: dncnn
+    in_nc: 1
+    out_nc: 1
+    nc: 64
+    nb: 17
+    gc: 32
+    ng: 2
+    reduction: 16
+    act_mode: BR
+    upsample_mode: convtranspose
+    downsample_mode: strideconv
+    init_type: orthogonal
+    init_bn_type: uniform
+    init_gain: 0.2
+    scale: 1
+  ]
+  train:[
+    G_lossfn_type: l1
+    G_lossfn_weight: 1.0
+    G_optimizer_type: adam
+    G_optimizer_lr: 0.0001
+    G_optimizer_clipgrad: None
+    G_scheduler_type: MultiStepLR
+    G_scheduler_milestones: [200000, 400000, 600000, 800000, 1000000, 2000000]
+    G_scheduler_gamma: 0.5
+    G_regularizer_orthstep: None
+    G_regularizer_clipstep: None
+    checkpoint_test: 5000
+    checkpoint_save: 5000
+    checkpoint_print: 200
+    F_feature_layer: 34
+    F_weights: 1.0
+    F_lossfn_type: l1
+    F_use_input_norm: True
+    F_use_range_norm: False
+    G_optimizer_betas: [0.9, 0.999]
+    G_scheduler_restart_weights: 1
+    G_optimizer_wd: 0
+    G_optimizer_reuse: False
+    G_param_strict: True
+    E_param_strict: True
+    E_decay: 0
+  ]
+  opt_path: options/train_dncnn.json
+  is_train: True
+  find_unused_parameters: False
+  use_static_graph: False
+  dist: False
+  num_gpu: 1
+
+24-11-20 21:32:33.977 : Random seed: 7276
+24-11-20 21:32:33.978 : Number of train images: 68, iters: 2
+24-11-20 21:38:13.448 :   task: dncnn25
+  model: plain
+  gpu_ids: [0]
+  scale: 1
+  n_channels: 1
+  merge_bn: True
+  merge_bn_startpoint: 400000
+  path:[
+    root: denoising
+    pretrained_netG: None
+    task: denoising/dncnn25
+    log: denoising/dncnn25
+    options: denoising/dncnn25/options
+    models: denoising/dncnn25/models
+    images: denoising/dncnn25/images
+  ]
+  datasets:[
+    train:[
+      name: train_dataset
+      dataset_type: dncnn
+      dataroot_H: trainsets/trainH
+      dataroot_L: None
+      H_size: 40
+      sigma: 25
+      sigma_test: 25
+      dataloader_shuffle: True
+      dataloader_num_workers: 8
+      dataloader_batch_size: 64
+      phase: train
+      scale: 1
+      n_channels: 1
+    ]
+    test:[
+      name: test_dataset
+      dataset_type: dncnn
+      dataroot_H: testsets/bsd68
+      dataroot_L: None
+      sigma: 25
+      sigma_test: 25
+      phase: test
+      scale: 1
+      n_channels: 1
+    ]
+  ]
+  netG:[
+    net_type: dncnn
+    in_nc: 1
+    out_nc: 1
+    nc: 64
+    nb: 17
+    gc: 32
+    ng: 2
+    reduction: 16
+    act_mode: BR
+    upsample_mode: convtranspose
+    downsample_mode: strideconv
+    init_type: orthogonal
+    init_bn_type: uniform
+    init_gain: 0.2
+    scale: 1
+  ]
+  train:[
+    G_lossfn_type: l1
+    G_lossfn_weight: 1.0
+    G_optimizer_type: adam
+    G_optimizer_lr: 0.0001
+    G_optimizer_clipgrad: None
+    G_scheduler_type: MultiStepLR
+    G_scheduler_milestones: [200000, 400000, 600000, 800000, 1000000, 2000000]
+    G_scheduler_gamma: 0.5
+    G_regularizer_orthstep: None
+    G_regularizer_clipstep: None
+    checkpoint_test: 5000
+    checkpoint_save: 5000
+    checkpoint_print: 200
+    F_feature_layer: 34
+    F_weights: 1.0
+    F_lossfn_type: l1
+    F_use_input_norm: True
+    F_use_range_norm: False
+    G_optimizer_betas: [0.9, 0.999]
+    G_scheduler_restart_weights: 1
+    G_optimizer_wd: 0
+    G_optimizer_reuse: False
+    G_param_strict: True
+    E_param_strict: True
+    E_decay: 0
+  ]
+  opt_path: options/train_dncnn.json
+  is_train: True
+  find_unused_parameters: False
+  use_static_graph: False
+  dist: False
+  num_gpu: 1
+
+24-11-20 21:38:13.448 : Random seed: 6905
+24-11-20 21:38:13.449 : Number of train images: 68, iters: 2
+24-11-20 21:48:07.351 :   task: dncnn25
+  model: plain
+  gpu_ids: [0]
+  scale: 1
+  n_channels: 1
+  merge_bn: True
+  merge_bn_startpoint: 400000
+  path:[
+    root: denoising
+    pretrained_netG: None
+    task: denoising/dncnn25
+    log: denoising/dncnn25
+    options: denoising/dncnn25/options
+    models: denoising/dncnn25/models
+    images: denoising/dncnn25/images
+  ]
+  datasets:[
+    train:[
+      name: train_dataset
+      dataset_type: dncnn
+      dataroot_H: trainsets/trainH
+      dataroot_L: None
+      H_size: 40
+      sigma: 25
+      sigma_test: 25
+      dataloader_shuffle: True
+      dataloader_num_workers: 8
+      dataloader_batch_size: 64
+      phase: train
+      scale: 1
+      n_channels: 1
+    ]
+    test:[
+      name: test_dataset
+      dataset_type: dncnn
+      dataroot_H: testsets/bsd68
+      dataroot_L: None
+      sigma: 25
+      sigma_test: 25
+      phase: test
+      scale: 1
+      n_channels: 1
+    ]
+  ]
+  netG:[
+    net_type: dncnn
+    in_nc: 1
+    out_nc: 1
+    nc: 64
+    nb: 17
+    gc: 32
+    ng: 2
+    reduction: 16
+    act_mode: BR
+    upsample_mode: convtranspose
+    downsample_mode: strideconv
+    init_type: orthogonal
+    init_bn_type: uniform
+    init_gain: 0.2
+    scale: 1
+  ]
+  train:[
+    G_lossfn_type: l1
+    G_lossfn_weight: 1.0
+    G_optimizer_type: adam
+    G_optimizer_lr: 0.0001
+    G_optimizer_clipgrad: None
+    G_scheduler_type: MultiStepLR
+    G_scheduler_milestones: [200000, 400000, 600000, 800000, 1000000, 2000000]
+    G_scheduler_gamma: 0.5
+    G_regularizer_orthstep: None
+    G_regularizer_clipstep: None
+    checkpoint_test: 5000
+    checkpoint_save: 5000
+    checkpoint_print: 200
+    F_feature_layer: 34
+    F_weights: 1.0
+    F_lossfn_type: l1
+    F_use_input_norm: True
+    F_use_range_norm: False
+    G_optimizer_betas: [0.9, 0.999]
+    G_scheduler_restart_weights: 1
+    G_optimizer_wd: 0
+    G_optimizer_reuse: False
+    G_param_strict: True
+    E_param_strict: True
+    E_decay: 0
+  ]
+  opt_path: options/train_dncnn.json
+  is_train: True
+  find_unused_parameters: False
+  use_static_graph: False
+  dist: False
+  num_gpu: 1
+
+24-11-20 21:48:07.351 : Random seed: 3804
+24-11-20 21:48:07.352 : Number of train images: 68, iters: 2
+24-11-20 21:49:04.920 :   task: dncnn25
+  model: plain
+  gpu_ids: [0]
+  scale: 1
+  n_channels: 1
+  merge_bn: True
+  merge_bn_startpoint: 400000
+  path:[
+    root: denoising
+    pretrained_netG: None
+    task: denoising/dncnn25
+    log: denoising/dncnn25
+    options: denoising/dncnn25/options
+    models: denoising/dncnn25/models
+    images: denoising/dncnn25/images
+  ]
+  datasets:[
+    train:[
+      name: train_dataset
+      dataset_type: dncnn
+      dataroot_H: trainsets/trainH
+      dataroot_L: None
+      H_size: 40
+      sigma: 25
+      sigma_test: 25
+      dataloader_shuffle: True
+      dataloader_num_workers: 8
+      dataloader_batch_size: 64
+      phase: train
+      scale: 1
+      n_channels: 1
+    ]
+    test:[
+      name: test_dataset
+      dataset_type: dncnn
+      dataroot_H: testsets/set12
+      dataroot_L: None
+      sigma: 25
+      sigma_test: 25
+      phase: test
+      scale: 1
+      n_channels: 1
+    ]
+  ]
+  netG:[
+    net_type: dncnn
+    in_nc: 1
+    out_nc: 1
+    nc: 64
+    nb: 17
+    gc: 32
+    ng: 2
+    reduction: 16
+    act_mode: BR
+    upsample_mode: convtranspose
+    downsample_mode: strideconv
+    init_type: orthogonal
+    init_bn_type: uniform
+    init_gain: 0.2
+    scale: 1
+  ]
+  train:[
+    G_lossfn_type: l1
+    G_lossfn_weight: 1.0
+    G_optimizer_type: adam
+    G_optimizer_lr: 0.0001
+    G_optimizer_clipgrad: None
+    G_scheduler_type: MultiStepLR
+    G_scheduler_milestones: [200000, 400000, 600000, 800000, 1000000, 2000000]
+    G_scheduler_gamma: 0.5
+    G_regularizer_orthstep: None
+    G_regularizer_clipstep: None
+    checkpoint_test: 5000
+    checkpoint_save: 5000
+    checkpoint_print: 200
+    F_feature_layer: 34
+    F_weights: 1.0
+    F_lossfn_type: l1
+    F_use_input_norm: True
+    F_use_range_norm: False
+    G_optimizer_betas: [0.9, 0.999]
+    G_scheduler_restart_weights: 1
+    G_optimizer_wd: 0
+    G_optimizer_reuse: False
+    G_param_strict: True
+    E_param_strict: True
+    E_decay: 0
+  ]
+  opt_path: options/train_dncnn.json
+  is_train: True
+  find_unused_parameters: False
+  use_static_graph: False
+  dist: False
+  num_gpu: 1
+
+24-11-20 21:49:04.920 : Random seed: 4670
+24-11-20 21:49:04.921 : Number of train images: 68, iters: 2
+24-11-20 22:04:49.854 :   task: dncnn25
+  model: plain
+  gpu_ids: [0]
+  scale: 1
+  n_channels: 1
+  merge_bn: True
+  merge_bn_startpoint: 400000
+  path:[
+    root: denoising
+    pretrained_netG: None
+    task: denoising/dncnn25
+    log: denoising/dncnn25
+    options: denoising/dncnn25/options
+    models: denoising/dncnn25/models
+    images: denoising/dncnn25/images
+  ]
+  datasets:[
+    train:[
+      name: train_dataset
+      dataset_type: dncnn
+      dataroot_H: trainsets/trainH
+      dataroot_L: None
+      H_size: 40
+      sigma: 25
+      sigma_test: 25
+      dataloader_shuffle: True
+      dataloader_num_workers: 8
+      dataloader_batch_size: 64
+      phase: train
+      scale: 1
+      n_channels: 1
+    ]
+    test:[
+      name: test_dataset
+      dataset_type: dncnn
+      dataroot_H: testsets/set12
+      dataroot_L: None
+      sigma: 25
+      sigma_test: 25
+      phase: test
+      scale: 1
+      n_channels: 1
+    ]
+  ]
+  netG:[
+    net_type: dncnn
+    in_nc: 1
+    out_nc: 1
+    nc: 64
+    nb: 17
+    gc: 32
+    ng: 2
+    reduction: 16
+    act_mode: BR
+    upsample_mode: convtranspose
+    downsample_mode: strideconv
+    init_type: orthogonal
+    init_bn_type: uniform
+    init_gain: 0.2
+    scale: 1
+  ]
+  train:[
+    G_lossfn_type: l1
+    G_lossfn_weight: 1.0
+    G_optimizer_type: adam
+    G_optimizer_lr: 0.0001
+    G_optimizer_clipgrad: None
+    G_scheduler_type: MultiStepLR
+    G_scheduler_milestones: [200000, 400000, 600000, 800000, 1000000, 2000000]
+    G_scheduler_gamma: 0.5
+    G_regularizer_orthstep: None
+    G_regularizer_clipstep: None
+    checkpoint_test: 50
+    checkpoint_save: 50
+    checkpoint_print: 20
+    F_feature_layer: 34
+    F_weights: 1.0
+    F_lossfn_type: l1
+    F_use_input_norm: True
+    F_use_range_norm: False
+    G_optimizer_betas: [0.9, 0.999]
+    G_scheduler_restart_weights: 1
+    G_optimizer_wd: 0
+    G_optimizer_reuse: False
+    G_param_strict: True
+    E_param_strict: True
+    E_decay: 0
+  ]
+  opt_path: options/train_dncnn.json
+  is_train: True
+  find_unused_parameters: False
+  use_static_graph: False
+  dist: False
+  num_gpu: 1
+
+24-11-20 22:04:49.854 : Random seed: 5629
+24-11-20 22:04:49.855 : Number of train images: 68, iters: 2
+24-11-21 09:38:28.265 :   task: dncnn25
+  model: plain
+  gpu_ids: [0]
+  scale: 1
+  n_channels: 1
+  merge_bn: True
+  merge_bn_startpoint: 400000
+  path:[
+    root: denoising
+    pretrained_netG: None
+    task: denoising/dncnn25
+    log: denoising/dncnn25
+    options: denoising/dncnn25/options
+    models: denoising/dncnn25/models
+    images: denoising/dncnn25/images
+  ]
+  datasets:[
+    train:[
+      name: train_dataset
+      dataset_type: dncnn
+      dataroot_H: trainsets/trainH
+      dataroot_L: None
+      H_size: 40
+      sigma: 25
+      sigma_test: 25
+      dataloader_shuffle: True
+      dataloader_num_workers: 8
+      dataloader_batch_size: 64
+      phase: train
+      scale: 1
+      n_channels: 1
+    ]
+    test:[
+      name: test_dataset
+      dataset_type: dncnn
+      dataroot_H: testsets/set12
+      dataroot_L: None
+      sigma: 25
+      sigma_test: 25
+      phase: test
+      scale: 1
+      n_channels: 1
+    ]
+  ]
+  netG:[
+    net_type: dncnn
+    in_nc: 1
+    out_nc: 1
+    nc: 64
+    nb: 17
+    gc: 32
+    ng: 2
+    reduction: 16
+    act_mode: BR
+    upsample_mode: convtranspose
+    downsample_mode: strideconv
+    init_type: orthogonal
+    init_bn_type: uniform
+    init_gain: 0.2
+    scale: 1
+  ]
+  train:[
+    G_lossfn_type: l1
+    G_lossfn_weight: 1.0
+    G_optimizer_type: adam
+    G_optimizer_lr: 0.0001
+    G_optimizer_clipgrad: None
+    G_scheduler_type: MultiStepLR
+    G_scheduler_milestones: [200000, 400000, 600000, 800000, 1000000, 2000000]
+    G_scheduler_gamma: 0.5
+    G_regularizer_orthstep: None
+    G_regularizer_clipstep: None
+    checkpoint_test: 50
+    checkpoint_save: 50
+    checkpoint_print: 20
+    F_feature_layer: 34
+    F_weights: 1.0
+    F_lossfn_type: l1
+    F_use_input_norm: True
+    F_use_range_norm: False
+    G_optimizer_betas: [0.9, 0.999]
+    G_scheduler_restart_weights: 1
+    G_optimizer_wd: 0
+    G_optimizer_reuse: False
+    G_param_strict: True
+    E_param_strict: True
+    E_decay: 0
+  ]
+  opt_path: options/train_dncnn.json
+  is_train: True
+  find_unused_parameters: False
+  use_static_graph: False
+  dist: False
+  num_gpu: 1
+
+24-11-21 09:38:28.266 : Random seed: 7584
+24-11-21 09:38:28.267 : Number of train images: 68, iters: 2
+24-11-21 09:51:25.384 :   task: dncnn25
+  model: plain
+  gpu_ids: [0]
+  scale: 1
+  n_channels: 1
+  merge_bn: True
+  merge_bn_startpoint: 400000
+  path:[
+    root: denoising
+    pretrained_netG: None
+    task: denoising/dncnn25
+    log: denoising/dncnn25
+    options: denoising/dncnn25/options
+    models: denoising/dncnn25/models
+    images: denoising/dncnn25/images
+  ]
+  datasets:[
+    train:[
+      name: train_dataset
+      dataset_type: dncnn
+      dataroot_H: trainsets/trainH
+      dataroot_L: None
+      H_size: 40
+      sigma: 25
+      sigma_test: 25
+      dataloader_shuffle: True
+      dataloader_num_workers: 8
+      dataloader_batch_size: 64
+      phase: train
+      scale: 1
+      n_channels: 1
+    ]
+    test:[
+      name: test_dataset
+      dataset_type: dncnn
+      dataroot_H: testsets/set12
+      dataroot_L: None
+      sigma: 25
+      sigma_test: 25
+      phase: test
+      scale: 1
+      n_channels: 1
+    ]
+  ]
+  netG:[
+    net_type: dncnn
+    in_nc: 1
+    out_nc: 1
+    nc: 64
+    nb: 17
+    gc: 32
+    ng: 2
+    reduction: 16
+    act_mode: BR
+    upsample_mode: convtranspose
+    downsample_mode: strideconv
+    init_type: orthogonal
+    init_bn_type: uniform
+    init_gain: 0.2
+    scale: 1
+  ]
+  train:[
+    G_lossfn_type: l1
+    G_lossfn_weight: 1.0
+    G_optimizer_type: adam
+    G_optimizer_lr: 0.0001
+    G_optimizer_clipgrad: None
+    G_scheduler_type: MultiStepLR
+    G_scheduler_milestones: [200000, 400000, 600000, 800000, 1000000, 2000000]
+    G_scheduler_gamma: 0.5
+    G_regularizer_orthstep: None
+    G_regularizer_clipstep: None
+    checkpoint_test: 50
+    checkpoint_save: 50
+    checkpoint_print: 20
+    F_feature_layer: 34
+    F_weights: 1.0
+    F_lossfn_type: l1
+    F_use_input_norm: True
+    F_use_range_norm: False
+    G_optimizer_betas: [0.9, 0.999]
+    G_scheduler_restart_weights: 1
+    G_optimizer_wd: 0
+    G_optimizer_reuse: False
+    G_param_strict: True
+    E_param_strict: True
+    E_decay: 0
+  ]
+  opt_path: options/train_dncnn.json
+  is_train: True
+  find_unused_parameters: False
+  use_static_graph: False
+  dist: False
+  num_gpu: 1
+
+24-11-21 09:51:25.384 : Random seed: 1957
+24-11-21 09:51:25.385 : Number of train images: 68, iters: 2
+24-11-21 10:07:57.539 :   task: dncnn25
+  model: plain
+  gpu_ids: [0]
+  scale: 1
+  n_channels: 1
+  merge_bn: True
+  merge_bn_startpoint: 400000
+  path:[
+    root: denoising
+    pretrained_netG: None
+    task: denoising/dncnn25
+    log: denoising/dncnn25
+    options: denoising/dncnn25/options
+    models: denoising/dncnn25/models
+    images: denoising/dncnn25/images
+  ]
+  datasets:[
+    train:[
+      name: train_dataset
+      dataset_type: dncnn
+      dataroot_H: trainsets/trainH
+      dataroot_L: None
+      H_size: 40
+      sigma: 25
+      sigma_test: 25
+      dataloader_shuffle: True
+      dataloader_num_workers: 8
+      dataloader_batch_size: 64
+      phase: train
+      scale: 1
+      n_channels: 1
+    ]
+    test:[
+      name: test_dataset
+      dataset_type: dncnn
+      dataroot_H: testsets/set12
+      dataroot_L: None
+      sigma: 25
+      sigma_test: 25
+      phase: test
+      scale: 1
+      n_channels: 1
+    ]
+  ]
+  netG:[
+    net_type: dncnn
+    in_nc: 1
+    out_nc: 1
+    nc: 64
+    nb: 17
+    gc: 32
+    ng: 2
+    reduction: 16
+    act_mode: BR
+    upsample_mode: convtranspose
+    downsample_mode: strideconv
+    init_type: orthogonal
+    init_bn_type: uniform
+    init_gain: 0.2
+    scale: 1
+  ]
+  train:[
+    G_lossfn_type: l1
+    G_lossfn_weight: 1.0
+    G_optimizer_type: adam
+    G_optimizer_lr: 0.0001
+    G_optimizer_clipgrad: None
+    G_scheduler_type: MultiStepLR
+    G_scheduler_milestones: [200000, 400000, 600000, 800000, 1000000, 2000000]
+    G_scheduler_gamma: 0.5
+    G_regularizer_orthstep: None
+    G_regularizer_clipstep: None
+    checkpoint_test: 50
+    checkpoint_save: 50
+    checkpoint_print: 20
+    F_feature_layer: 34
+    F_weights: 1.0
+    F_lossfn_type: l1
+    F_use_input_norm: True
+    F_use_range_norm: False
+    G_optimizer_betas: [0.9, 0.999]
+    G_scheduler_restart_weights: 1
+    G_optimizer_wd: 0
+    G_optimizer_reuse: False
+    G_param_strict: True
+    E_param_strict: True
+    E_decay: 0
+  ]
+  opt_path: options/train_dncnn.json
+  is_train: True
+  find_unused_parameters: False
+  use_static_graph: False
+  dist: False
+  num_gpu: 1
+
+24-11-21 10:07:57.539 : Random seed: 7284
+24-11-21 10:07:57.540 : Number of train images: 68, iters: 2
+24-11-21 10:12:28.105 :   task: dncnn25
+  model: plain
+  gpu_ids: [0]
+  scale: 1
+  n_channels: 1
+  merge_bn: True
+  merge_bn_startpoint: 400000
+  path:[
+    root: denoising
+    pretrained_netG: None
+    task: denoising/dncnn25
+    log: denoising/dncnn25
+    options: denoising/dncnn25/options
+    models: denoising/dncnn25/models
+    images: denoising/dncnn25/images
+  ]
+  datasets:[
+    train:[
+      name: train_dataset
+      dataset_type: dncnn
+      dataroot_H: trainsets/trainH
+      dataroot_L: None
+      H_size: 40
+      sigma: 25
+      sigma_test: 25
+      dataloader_shuffle: True
+      dataloader_num_workers: 8
+      dataloader_batch_size: 64
+      phase: train
+      scale: 1
+      n_channels: 1
+    ]
+    test:[
+      name: test_dataset
+      dataset_type: dncnn
+      dataroot_H: testsets/set12
+      dataroot_L: None
+      sigma: 25
+      sigma_test: 25
+      phase: test
+      scale: 1
+      n_channels: 1
+    ]
+  ]
+  netG:[
+    net_type: dncnn
+    in_nc: 1
+    out_nc: 1
+    nc: 64
+    nb: 17
+    gc: 32
+    ng: 2
+    reduction: 16
+    act_mode: BR
+    upsample_mode: convtranspose
+    downsample_mode: strideconv
+    init_type: orthogonal
+    init_bn_type: uniform
+    init_gain: 0.2
+    scale: 1
+  ]
+  train:[
+    G_lossfn_type: l1
+    G_lossfn_weight: 1.0
+    G_optimizer_type: adam
+    G_optimizer_lr: 0.0001
+    G_optimizer_clipgrad: None
+    G_scheduler_type: MultiStepLR
+    G_scheduler_milestones: [200000, 400000, 600000, 800000, 1000000, 2000000]
+    G_scheduler_gamma: 0.5
+    G_regularizer_orthstep: None
+    G_regularizer_clipstep: None
+    checkpoint_test: 50
+    checkpoint_save: 50
+    checkpoint_print: 20
+    F_feature_layer: 34
+    F_weights: 1.0
+    F_lossfn_type: l1
+    F_use_input_norm: True
+    F_use_range_norm: False
+    G_optimizer_betas: [0.9, 0.999]
+    G_scheduler_restart_weights: 1
+    G_optimizer_wd: 0
+    G_optimizer_reuse: False
+    G_param_strict: True
+    E_param_strict: True
+    E_decay: 0
+  ]
+  opt_path: options/train_dncnn.json
+  is_train: True
+  find_unused_parameters: False
+  use_static_graph: False
+  dist: False
+  num_gpu: 1
+
+24-11-21 10:12:28.105 : Random seed: 7295
+24-11-21 10:12:28.106 : Number of train images: 68, iters: 2
+24-11-21 10:12:29.265 : 
+Networks name: DnCNN
+Params number: 557057
+Net structure:
+DnCNN(
+  (model): Sequential(
+    (0): Conv2d(1, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (1): ReLU(inplace=True)
+    (2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (3): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (4): ReLU(inplace=True)
+    (5): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (6): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (7): ReLU(inplace=True)
+    (8): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (9): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (10): ReLU(inplace=True)
+    (11): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (12): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (13): ReLU(inplace=True)
+    (14): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (15): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (16): ReLU(inplace=True)
+    (17): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (18): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (19): ReLU(inplace=True)
+    (20): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (21): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (22): ReLU(inplace=True)
+    (23): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (24): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (25): ReLU(inplace=True)
+    (26): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (27): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (28): ReLU(inplace=True)
+    (29): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (30): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (31): ReLU(inplace=True)
+    (32): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (33): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (34): ReLU(inplace=True)
+    (35): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (36): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (37): ReLU(inplace=True)
+    (38): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (39): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (40): ReLU(inplace=True)
+    (41): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (42): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (43): ReLU(inplace=True)
+    (44): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (45): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (46): ReLU(inplace=True)
+    (47): Conv2d(64, 1, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  )
+)
+
+24-11-21 10:12:29.311 : 
+ |  mean  |  min   |  max   |  std   || shape               
+ | -0.000 | -0.059 |  0.070 |  0.025 | torch.Size([64, 1, 3, 3]) || model.0.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.0.bias
+ | -0.000 | -0.037 |  0.032 |  0.008 | torch.Size([64, 64, 3, 3]) || model.2.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.2.bias
+ |  0.578 |  0.110 |  0.997 |  0.251 | torch.Size([64]) || model.3.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.3.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.3.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.3.running_var
+ |  0.000 | -0.033 |  0.034 |  0.008 | torch.Size([64, 64, 3, 3]) || model.5.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.5.bias
+ |  0.527 |  0.101 |  0.999 |  0.260 | torch.Size([64]) || model.6.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.6.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.6.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.6.running_var
+ |  0.000 | -0.035 |  0.034 |  0.008 | torch.Size([64, 64, 3, 3]) || model.8.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.8.bias
+ |  0.586 |  0.155 |  0.969 |  0.230 | torch.Size([64]) || model.9.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.9.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.9.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.9.running_var
+ |  0.000 | -0.034 |  0.031 |  0.008 | torch.Size([64, 64, 3, 3]) || model.11.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.11.bias
+ |  0.536 |  0.101 |  0.990 |  0.268 | torch.Size([64]) || model.12.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.12.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.12.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.12.running_var
+ |  0.000 | -0.034 |  0.033 |  0.008 | torch.Size([64, 64, 3, 3]) || model.14.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.14.bias
+ |  0.612 |  0.120 |  0.991 |  0.251 | torch.Size([64]) || model.15.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.15.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.15.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.15.running_var
+ |  0.000 | -0.031 |  0.037 |  0.008 | torch.Size([64, 64, 3, 3]) || model.17.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.17.bias
+ |  0.545 |  0.100 |  0.999 |  0.271 | torch.Size([64]) || model.18.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.18.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.18.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.18.running_var
+ |  0.000 | -0.034 |  0.031 |  0.008 | torch.Size([64, 64, 3, 3]) || model.20.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.20.bias
+ |  0.564 |  0.113 |  0.993 |  0.258 | torch.Size([64]) || model.21.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.21.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.21.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.21.running_var
+ | -0.000 | -0.035 |  0.036 |  0.008 | torch.Size([64, 64, 3, 3]) || model.23.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.23.bias
+ |  0.609 |  0.111 |  0.988 |  0.260 | torch.Size([64]) || model.24.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.24.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.24.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.24.running_var
+ | -0.000 | -0.036 |  0.035 |  0.008 | torch.Size([64, 64, 3, 3]) || model.26.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.26.bias
+ |  0.654 |  0.207 |  0.991 |  0.229 | torch.Size([64]) || model.27.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.27.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.27.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.27.running_var
+ | -0.000 | -0.038 |  0.033 |  0.008 | torch.Size([64, 64, 3, 3]) || model.29.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.29.bias
+ |  0.577 |  0.103 |  0.998 |  0.270 | torch.Size([64]) || model.30.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.30.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.30.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.30.running_var
+ | -0.000 | -0.033 |  0.037 |  0.008 | torch.Size([64, 64, 3, 3]) || model.32.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.32.bias
+ |  0.576 |  0.106 |  0.996 |  0.273 | torch.Size([64]) || model.33.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.33.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.33.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.33.running_var
+ | -0.000 | -0.032 |  0.032 |  0.008 | torch.Size([64, 64, 3, 3]) || model.35.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.35.bias
+ |  0.530 |  0.128 |  0.995 |  0.261 | torch.Size([64]) || model.36.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.36.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.36.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.36.running_var
+ | -0.000 | -0.037 |  0.036 |  0.008 | torch.Size([64, 64, 3, 3]) || model.38.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.38.bias
+ |  0.516 |  0.107 |  0.986 |  0.260 | torch.Size([64]) || model.39.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.39.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.39.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.39.running_var
+ | -0.000 | -0.034 |  0.033 |  0.008 | torch.Size([64, 64, 3, 3]) || model.41.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.41.bias
+ |  0.554 |  0.100 |  0.957 |  0.238 | torch.Size([64]) || model.42.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.42.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.42.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.42.running_var
+ | -0.000 | -0.038 |  0.033 |  0.008 | torch.Size([64, 64, 3, 3]) || model.44.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.44.bias
+ |  0.554 |  0.105 |  0.974 |  0.274 | torch.Size([64]) || model.45.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.45.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.45.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.45.running_var
+ | -0.000 | -0.025 |  0.024 |  0.008 | torch.Size([1, 64, 3, 3]) || model.47.weight
+ |  0.000 |  0.000 |  0.000 |    nan | torch.Size([1]) || model.47.bias
+
+24-11-21 10:12:35.538 : <epoch: 19, iter:      20, lr:1.000e-04> G_loss: 6.434e-02 
+24-11-21 10:12:41.297 : <epoch: 39, iter:      40, lr:1.000e-04> G_loss: 4.906e-02 
+24-11-21 10:12:44.063 : Saving the model.
+24-11-21 10:12:44.155 : ---1-->     01.png | 25.57dB
+24-11-21 10:12:44.164 : ---2-->     02.png | 25.85dB
+24-11-21 10:12:44.172 : ---3-->     03.png | 25.93dB
+24-11-21 10:12:44.181 : ---4-->     04.png | 25.45dB
+24-11-21 10:12:44.189 : ---5-->     05.png | 25.65dB
+24-11-21 10:12:44.196 : ---6-->     06.png | 24.93dB
+24-11-21 10:12:44.204 : ---7-->     07.png | 25.70dB
+24-11-21 10:12:44.246 : ---8-->     08.png | 26.96dB
+24-11-21 10:12:44.279 : ---9-->     09.png | 25.06dB
+24-11-21 10:12:44.310 : --10-->     10.png | 26.18dB
+24-11-21 10:12:44.340 : --11-->     11.png | 26.46dB
+24-11-21 10:12:44.371 : --12-->     12.png | 26.00dB
+24-11-21 10:12:44.393 : <epoch: 49, iter:      50, Average PSNR : 25.81dB
+
+24-11-21 10:12:47.273 : <epoch: 59, iter:      60, lr:1.000e-04> G_loss: 4.225e-02 
+24-11-21 10:12:52.991 : <epoch: 79, iter:      80, lr:1.000e-04> G_loss: 3.889e-02 
+24-11-21 10:12:58.571 : <epoch: 99, iter:     100, lr:1.000e-04> G_loss: 3.777e-02 
+24-11-21 10:12:58.571 : Saving the model.
+24-11-21 10:12:58.656 : ---1-->     01.png | 26.80dB
+24-11-21 10:12:58.671 : ---2-->     02.png | 27.89dB
+24-11-21 10:12:58.682 : ---3-->     03.png | 27.28dB
+24-11-21 10:12:58.691 : ---4-->     04.png | 26.66dB
+24-11-21 10:12:58.700 : ---5-->     05.png | 27.13dB
+24-11-21 10:12:58.708 : ---6-->     06.png | 26.62dB
+24-11-21 10:12:58.717 : ---7-->     07.png | 26.98dB
+24-11-21 10:12:58.769 : ---8-->     08.png | 28.46dB
+24-11-21 10:12:58.803 : ---9-->     09.png | 26.10dB
+24-11-21 10:12:58.836 : --10-->     10.png | 27.41dB
+24-11-21 10:12:58.867 : --11-->     11.png | 27.66dB
+24-11-21 10:12:58.899 : --12-->     12.png | 27.16dB
+24-11-21 10:12:58.925 : <epoch: 99, iter:     100, Average PSNR : 27.18dB
+
+24-11-21 10:13:04.618 : <epoch:119, iter:     120, lr:1.000e-04> G_loss: 3.566e-02 
+24-11-21 10:13:10.338 : <epoch:139, iter:     140, lr:1.000e-04> G_loss: 3.800e-02 
+24-11-21 10:13:13.221 : Saving the model.
+24-11-21 10:13:13.305 : ---1-->     01.png | 27.50dB
+24-11-21 10:13:13.317 : ---2-->     02.png | 29.25dB
+24-11-21 10:13:13.326 : ---3-->     03.png | 28.00dB
+24-11-21 10:13:13.336 : ---4-->     04.png | 26.93dB
+24-11-21 10:13:13.345 : ---5-->     05.png | 27.73dB
+24-11-21 10:13:13.354 : ---6-->     06.png | 27.11dB
+24-11-21 10:13:13.363 : ---7-->     07.png | 27.44dB
+24-11-21 10:13:13.416 : ---8-->     08.png | 29.38dB
+24-11-21 10:13:13.450 : ---9-->     09.png | 26.46dB
+24-11-21 10:13:13.485 : --10-->     10.png | 27.82dB
+24-11-21 10:13:13.518 : --11-->     11.png | 28.19dB
+24-11-21 10:13:13.550 : --12-->     12.png | 27.59dB
+24-11-21 10:13:13.576 : <epoch:149, iter:     150, Average PSNR : 27.78dB
+
+24-11-21 10:13:16.469 : <epoch:159, iter:     160, lr:1.000e-04> G_loss: 3.633e-02 
+24-11-21 10:13:22.145 : <epoch:179, iter:     180, lr:1.000e-04> G_loss: 3.357e-02 
+24-11-21 10:13:27.930 : <epoch:199, iter:     200, lr:1.000e-04> G_loss: 3.364e-02 
+24-11-21 10:13:27.931 : Saving the model.
+24-11-21 10:13:28.017 : ---1-->     01.png | 27.79dB
+24-11-21 10:13:28.030 : ---2-->     02.png | 29.66dB
+24-11-21 10:13:28.040 : ---3-->     03.png | 28.29dB
+24-11-21 10:13:28.048 : ---4-->     04.png | 27.28dB
+24-11-21 10:13:28.057 : ---5-->     05.png | 28.05dB
+24-11-21 10:13:28.065 : ---6-->     06.png | 27.30dB
+24-11-21 10:13:28.074 : ---7-->     07.png | 27.79dB
+24-11-21 10:13:28.129 : ---8-->     08.png | 29.82dB
+24-11-21 10:13:28.163 : ---9-->     09.png | 26.75dB
+24-11-21 10:13:28.195 : --10-->     10.png | 28.20dB
+24-11-21 10:13:28.228 : --11-->     11.png | 28.44dB
+24-11-21 10:13:28.260 : --12-->     12.png | 27.87dB
+24-11-21 10:13:28.286 : <epoch:199, iter:     200, Average PSNR : 28.10dB
+
+24-11-21 10:13:34.030 : <epoch:219, iter:     220, lr:1.000e-04> G_loss: 3.109e-02 
+24-11-21 10:13:39.784 : <epoch:239, iter:     240, lr:1.000e-04> G_loss: 3.162e-02 
+24-11-21 10:13:42.659 : Saving the model.
+24-11-21 10:13:42.748 : ---1-->     01.png | 27.95dB
+24-11-21 10:13:42.762 : ---2-->     02.png | 29.86dB
+24-11-21 10:13:42.771 : ---3-->     03.png | 28.41dB
+24-11-21 10:13:42.782 : ---4-->     04.png | 27.25dB
+24-11-21 10:13:42.790 : ---5-->     05.png | 28.24dB
+24-11-21 10:13:42.799 : ---6-->     06.png | 27.34dB
+24-11-21 10:13:42.808 : ---7-->     07.png | 27.84dB
+24-11-21 10:13:42.870 : ---8-->     08.png | 29.96dB
+24-11-21 10:13:42.904 : ---9-->     09.png | 26.79dB
+24-11-21 10:13:42.936 : --10-->     10.png | 28.28dB
+24-11-21 10:13:42.968 : --11-->     11.png | 28.58dB
+24-11-21 10:13:43.001 : --12-->     12.png | 27.95dB
+24-11-21 10:13:43.027 : <epoch:249, iter:     250, Average PSNR : 28.20dB
+
+24-11-21 10:13:45.861 : <epoch:259, iter:     260, lr:1.000e-04> G_loss: 3.446e-02 
+24-11-21 10:13:51.582 : <epoch:279, iter:     280, lr:1.000e-04> G_loss: 3.437e-02 
+24-11-21 10:13:57.297 : <epoch:299, iter:     300, lr:1.000e-04> G_loss: 3.259e-02 
+24-11-21 10:13:57.297 : Saving the model.
+24-11-21 10:13:57.383 : ---1-->     01.png | 28.06dB
+24-11-21 10:13:57.397 : ---2-->     02.png | 29.46dB
+24-11-21 10:13:57.408 : ---3-->     03.png | 28.35dB
+24-11-21 10:13:57.417 : ---4-->     04.png | 27.43dB
+24-11-21 10:13:57.426 : ---5-->     05.png | 28.08dB
+24-11-21 10:13:57.434 : ---6-->     06.png | 26.72dB
+24-11-21 10:13:57.442 : ---7-->     07.png | 27.97dB
+24-11-21 10:13:57.502 : ---8-->     08.png | 29.93dB
+24-11-21 10:13:57.535 : ---9-->     09.png | 26.88dB
+24-11-21 10:13:57.569 : --10-->     10.png | 28.47dB
+24-11-21 10:13:57.602 : --11-->     11.png | 28.69dB
+24-11-21 10:13:57.634 : --12-->     12.png | 28.12dB
+24-11-21 10:13:57.660 : <epoch:299, iter:     300, Average PSNR : 28.18dB
+
+24-11-21 10:14:03.442 : <epoch:319, iter:     320, lr:1.000e-04> G_loss: 3.020e-02 
+24-11-21 10:14:09.169 : <epoch:339, iter:     340, lr:1.000e-04> G_loss: 3.020e-02 
+24-11-21 10:14:12.073 : Saving the model.
+24-11-21 10:14:12.164 : ---1-->     01.png | 28.41dB
+24-11-21 10:14:12.176 : ---2-->     02.png | 30.23dB
+24-11-21 10:14:12.186 : ---3-->     03.png | 28.65dB
+24-11-21 10:14:12.194 : ---4-->     04.png | 27.71dB
+24-11-21 10:14:12.204 : ---5-->     05.png | 28.34dB
+24-11-21 10:14:12.212 : ---6-->     06.png | 27.74dB
+24-11-21 10:14:12.221 : ---7-->     07.png | 28.18dB
+24-11-21 10:14:12.274 : ---8-->     08.png | 30.35dB
+24-11-21 10:14:12.310 : ---9-->     09.png | 27.00dB
+24-11-21 10:14:12.342 : --10-->     10.png | 28.60dB
+24-11-21 10:14:12.373 : --11-->     11.png | 28.77dB
+24-11-21 10:14:12.406 : --12-->     12.png | 28.23dB
+24-11-21 10:14:12.432 : <epoch:349, iter:     350, Average PSNR : 28.52dB
+
+24-11-21 10:14:15.312 : <epoch:359, iter:     360, lr:1.000e-04> G_loss: 3.099e-02 
+24-11-21 10:14:21.043 : <epoch:379, iter:     380, lr:1.000e-04> G_loss: 3.177e-02 
+24-11-21 10:14:26.772 : <epoch:399, iter:     400, lr:1.000e-04> G_loss: 3.325e-02 
+24-11-21 10:14:26.773 : Saving the model.
+24-11-21 10:14:26.865 : ---1-->     01.png | 28.41dB
+24-11-21 10:14:26.882 : ---2-->     02.png | 30.53dB
+24-11-21 10:14:26.894 : ---3-->     03.png | 28.71dB
+24-11-21 10:14:26.904 : ---4-->     04.png | 27.74dB
+24-11-21 10:14:26.914 : ---5-->     05.png | 28.44dB
+24-11-21 10:14:26.923 : ---6-->     06.png | 27.80dB
+24-11-21 10:14:26.931 : ---7-->     07.png | 28.17dB
+24-11-21 10:14:26.985 : ---8-->     08.png | 30.38dB
+24-11-21 10:14:27.016 : ---9-->     09.png | 27.01dB
+24-11-21 10:14:27.046 : --10-->     10.png | 28.61dB
+24-11-21 10:14:27.076 : --11-->     11.png | 28.79dB
+24-11-21 10:14:27.107 : --12-->     12.png | 28.26dB
+24-11-21 10:14:27.132 : <epoch:399, iter:     400, Average PSNR : 28.57dB
+
+24-11-21 10:14:32.819 : <epoch:419, iter:     420, lr:1.000e-04> G_loss: 3.217e-02 
+24-11-21 10:14:38.618 : <epoch:439, iter:     440, lr:1.000e-04> G_loss: 3.213e-02 
+24-11-21 10:14:41.468 : Saving the model.
+24-11-21 10:14:41.561 : ---1-->     01.png | 28.52dB
+24-11-21 10:14:41.574 : ---2-->     02.png | 30.27dB
+24-11-21 10:14:41.585 : ---3-->     03.png | 28.79dB
+24-11-21 10:14:41.596 : ---4-->     04.png | 27.86dB
+24-11-21 10:14:41.605 : ---5-->     05.png | 28.47dB
+24-11-21 10:14:41.613 : ---6-->     06.png | 27.64dB
+24-11-21 10:14:41.621 : ---7-->     07.png | 28.28dB
+24-11-21 10:14:41.680 : ---8-->     08.png | 30.45dB
+24-11-21 10:14:41.713 : ---9-->     09.png | 27.16dB
+24-11-21 10:14:41.745 : --10-->     10.png | 28.77dB
+24-11-21 10:14:41.777 : --11-->     11.png | 28.96dB
+24-11-21 10:14:41.809 : --12-->     12.png | 28.39dB
+24-11-21 10:14:41.834 : <epoch:449, iter:     450, Average PSNR : 28.63dB
+
+24-11-21 10:14:44.787 : <epoch:459, iter:     460, lr:1.000e-04> G_loss: 3.097e-02 
+24-11-21 10:14:50.564 : <epoch:479, iter:     480, lr:1.000e-04> G_loss: 3.273e-02 
+24-11-21 10:14:56.347 : <epoch:499, iter:     500, lr:1.000e-04> G_loss: 3.070e-02 
+24-11-21 10:14:56.347 : Saving the model.
+24-11-21 10:14:56.442 : ---1-->     01.png | 28.51dB
+24-11-21 10:14:56.456 : ---2-->     02.png | 30.41dB
+24-11-21 10:14:56.468 : ---3-->     03.png | 28.88dB
+24-11-21 10:14:56.479 : ---4-->     04.png | 27.96dB
+24-11-21 10:14:56.487 : ---5-->     05.png | 28.65dB
+24-11-21 10:14:56.496 : ---6-->     06.png | 27.87dB
+24-11-21 10:14:56.504 : ---7-->     07.png | 28.28dB
+24-11-21 10:14:56.553 : ---8-->     08.png | 30.64dB
+24-11-21 10:14:56.588 : ---9-->     09.png | 27.23dB
+24-11-21 10:14:56.620 : --10-->     10.png | 28.84dB
+24-11-21 10:14:56.653 : --11-->     11.png | 28.96dB
+24-11-21 10:14:56.684 : --12-->     12.png | 28.36dB
+24-11-21 10:14:56.712 : <epoch:499, iter:     500, Average PSNR : 28.72dB
+
+24-11-21 10:15:02.437 : <epoch:519, iter:     520, lr:1.000e-04> G_loss: 2.849e-02 
+24-11-21 10:15:08.115 : <epoch:539, iter:     540, lr:1.000e-04> G_loss: 3.070e-02 
+24-11-21 10:15:10.963 : Saving the model.
+24-11-21 10:15:11.058 : ---1-->     01.png | 28.57dB
+24-11-21 10:15:11.070 : ---2-->     02.png | 30.68dB
+24-11-21 10:15:11.093 : ---3-->     03.png | 28.92dB
+24-11-21 10:15:11.104 : ---4-->     04.png | 27.99dB
+24-11-21 10:15:11.114 : ---5-->     05.png | 28.70dB
+24-11-21 10:15:11.122 : ---6-->     06.png | 27.85dB
+24-11-21 10:15:11.132 : ---7-->     07.png | 28.34dB
+24-11-21 10:15:11.177 : ---8-->     08.png | 30.69dB
+24-11-21 10:15:11.208 : ---9-->     09.png | 27.25dB
+24-11-21 10:15:11.239 : --10-->     10.png | 28.86dB
+24-11-21 10:15:11.268 : --11-->     11.png | 28.99dB
+24-11-21 10:15:11.298 : --12-->     12.png | 28.43dB
+24-11-21 10:15:11.331 : <epoch:549, iter:     550, Average PSNR : 28.77dB
+
+24-11-21 10:15:14.215 : <epoch:559, iter:     560, lr:1.000e-04> G_loss: 3.096e-02 
+24-11-21 10:15:19.961 : <epoch:579, iter:     580, lr:1.000e-04> G_loss: 3.233e-02 
+24-11-21 10:15:25.759 : <epoch:599, iter:     600, lr:1.000e-04> G_loss: 3.105e-02 
+24-11-21 10:15:25.760 : Saving the model.
+24-11-21 10:15:25.846 : ---1-->     01.png | 28.65dB
+24-11-21 10:15:25.857 : ---2-->     02.png | 30.91dB
+24-11-21 10:15:25.868 : ---3-->     03.png | 29.03dB
+24-11-21 10:15:25.877 : ---4-->     04.png | 28.04dB
+24-11-21 10:15:25.886 : ---5-->     05.png | 28.74dB
+24-11-21 10:15:25.895 : ---6-->     06.png | 27.95dB
+24-11-21 10:15:25.904 : ---7-->     07.png | 28.37dB
+24-11-21 10:15:25.956 : ---8-->     08.png | 30.77dB
+24-11-21 10:15:25.990 : ---9-->     09.png | 27.25dB
+24-11-21 10:15:26.026 : --10-->     10.png | 28.90dB
+24-11-21 10:15:26.057 : --11-->     11.png | 29.04dB
+24-11-21 10:15:26.088 : --12-->     12.png | 28.50dB
+24-11-21 10:15:26.114 : <epoch:599, iter:     600, Average PSNR : 28.85dB
+
+24-11-21 10:15:31.808 : <epoch:619, iter:     620, lr:1.000e-04> G_loss: 3.212e-02 
+24-11-21 10:15:37.534 : <epoch:639, iter:     640, lr:1.000e-04> G_loss: 3.129e-02 
+24-11-21 10:15:40.356 : Saving the model.
+24-11-21 10:15:40.444 : ---1-->     01.png | 28.60dB
+24-11-21 10:15:40.458 : ---2-->     02.png | 30.71dB
+24-11-21 10:15:40.467 : ---3-->     03.png | 28.93dB
+24-11-21 10:15:40.477 : ---4-->     04.png | 27.96dB
+24-11-21 10:15:40.486 : ---5-->     05.png | 28.67dB
+24-11-21 10:15:40.494 : ---6-->     06.png | 27.95dB
+24-11-21 10:15:40.503 : ---7-->     07.png | 28.35dB
+24-11-21 10:15:40.570 : ---8-->     08.png | 30.55dB
+24-11-21 10:15:40.602 : ---9-->     09.png | 27.21dB
+24-11-21 10:15:40.633 : --10-->     10.png | 28.86dB
+24-11-21 10:15:40.667 : --11-->     11.png | 28.97dB
+24-11-21 10:15:40.699 : --12-->     12.png | 28.48dB
+24-11-21 10:15:40.725 : <epoch:649, iter:     650, Average PSNR : 28.77dB
+
+24-11-21 10:15:43.700 : <epoch:659, iter:     660, lr:1.000e-04> G_loss: 3.074e-02 
+24-11-21 10:15:49.380 : <epoch:679, iter:     680, lr:1.000e-04> G_loss: 2.979e-02 
+24-11-21 10:15:55.092 : <epoch:699, iter:     700, lr:1.000e-04> G_loss: 3.075e-02 
+24-11-21 10:15:55.092 : Saving the model.
+24-11-21 10:15:55.176 : ---1-->     01.png | 28.72dB
+24-11-21 10:15:55.188 : ---2-->     02.png | 30.92dB
+24-11-21 10:15:55.196 : ---3-->     03.png | 29.08dB
+24-11-21 10:15:55.206 : ---4-->     04.png | 28.12dB
+24-11-21 10:15:55.215 : ---5-->     05.png | 28.83dB
+24-11-21 10:15:55.223 : ---6-->     06.png | 28.06dB
+24-11-21 10:15:55.232 : ---7-->     07.png | 28.53dB
+24-11-21 10:15:55.287 : ---8-->     08.png | 30.81dB
+24-11-21 10:15:55.321 : ---9-->     09.png | 27.35dB
+24-11-21 10:15:55.354 : --10-->     10.png | 29.00dB
+24-11-21 10:15:55.385 : --11-->     11.png | 29.11dB
+24-11-21 10:15:55.418 : --12-->     12.png | 28.59dB
+24-11-21 10:15:55.443 : <epoch:699, iter:     700, Average PSNR : 28.93dB
+
+24-11-21 10:16:01.158 : <epoch:719, iter:     720, lr:1.000e-04> G_loss: 3.259e-02 
+24-11-21 10:16:06.962 : <epoch:739, iter:     740, lr:1.000e-04> G_loss: 3.152e-02 
+24-11-21 10:16:09.864 : Saving the model.
+24-11-21 10:16:09.954 : ---1-->     01.png | 28.74dB
+24-11-21 10:16:09.967 : ---2-->     02.png | 30.73dB
+24-11-21 10:16:09.976 : ---3-->     03.png | 29.07dB
+24-11-21 10:16:09.986 : ---4-->     04.png | 27.91dB
+24-11-21 10:16:09.996 : ---5-->     05.png | 28.78dB
+24-11-21 10:16:10.004 : ---6-->     06.png | 27.62dB
+24-11-21 10:16:10.012 : ---7-->     07.png | 28.38dB
+24-11-21 10:16:10.071 : ---8-->     08.png | 30.73dB
+24-11-21 10:16:10.105 : ---9-->     09.png | 27.32dB
+24-11-21 10:16:10.138 : --10-->     10.png | 29.01dB
+24-11-21 10:16:10.171 : --11-->     11.png | 29.12dB
+24-11-21 10:16:10.204 : --12-->     12.png | 28.60dB
+24-11-21 10:16:10.231 : <epoch:749, iter:     750, Average PSNR : 28.84dB
+
+24-11-21 10:16:13.138 : <epoch:759, iter:     760, lr:1.000e-04> G_loss: 3.147e-02 
+24-11-21 10:16:18.824 : <epoch:779, iter:     780, lr:1.000e-04> G_loss: 3.009e-02 
+24-11-21 10:16:24.493 : <epoch:799, iter:     800, lr:1.000e-04> G_loss: 2.892e-02 
+24-11-21 10:16:24.493 : Saving the model.
+24-11-21 10:16:24.583 : ---1-->     01.png | 28.77dB
+24-11-21 10:16:24.595 : ---2-->     02.png | 30.96dB
+24-11-21 10:16:24.605 : ---3-->     03.png | 29.15dB
+24-11-21 10:16:24.614 : ---4-->     04.png | 28.13dB
+24-11-21 10:16:24.624 : ---5-->     05.png | 28.95dB
+24-11-21 10:16:24.632 : ---6-->     06.png | 28.09dB
+24-11-21 10:16:24.641 : ---7-->     07.png | 28.49dB
+24-11-21 10:16:24.701 : ---8-->     08.png | 30.86dB
+24-11-21 10:16:24.734 : ---9-->     09.png | 27.42dB
+24-11-21 10:16:24.767 : --10-->     10.png | 29.09dB
+24-11-21 10:16:24.800 : --11-->     11.png | 29.18dB
+24-11-21 10:16:24.833 : --12-->     12.png | 28.61dB
+24-11-21 10:16:24.859 : <epoch:799, iter:     800, Average PSNR : 28.98dB
+
+24-11-21 10:16:30.615 : <epoch:819, iter:     820, lr:1.000e-04> G_loss: 2.873e-02 
+24-11-21 10:16:36.257 : <epoch:839, iter:     840, lr:1.000e-04> G_loss: 2.975e-02 
+24-11-21 10:16:39.083 : Saving the model.
+24-11-21 10:16:39.177 : ---1-->     01.png | 28.83dB
+24-11-21 10:16:39.189 : ---2-->     02.png | 31.08dB
+24-11-21 10:16:39.199 : ---3-->     03.png | 29.15dB
+24-11-21 10:16:39.209 : ---4-->     04.png | 28.10dB
+24-11-21 10:16:39.218 : ---5-->     05.png | 28.85dB
+24-11-21 10:16:39.226 : ---6-->     06.png | 27.95dB
+24-11-21 10:16:39.235 : ---7-->     07.png | 28.52dB
+24-11-21 10:16:39.299 : ---8-->     08.png | 30.91dB
+24-11-21 10:16:39.334 : ---9-->     09.png | 27.38dB
+24-11-21 10:16:39.365 : --10-->     10.png | 29.07dB
+24-11-21 10:16:39.399 : --11-->     11.png | 29.18dB
+24-11-21 10:16:39.430 : --12-->     12.png | 28.64dB
+24-11-21 10:16:39.457 : <epoch:849, iter:     850, Average PSNR : 28.97dB
+
+24-11-21 10:16:42.367 : <epoch:859, iter:     860, lr:1.000e-04> G_loss: 3.228e-02 
+24-11-21 10:16:48.054 : <epoch:879, iter:     880, lr:1.000e-04> G_loss: 3.114e-02 
+24-11-21 10:16:53.733 : <epoch:899, iter:     900, lr:1.000e-04> G_loss: 2.982e-02 
+24-11-21 10:16:53.733 : Saving the model.
+24-11-21 10:16:53.821 : ---1-->     01.png | 28.64dB
+24-11-21 10:16:53.834 : ---2-->     02.png | 30.79dB
+24-11-21 10:16:53.848 : ---3-->     03.png | 29.06dB
+24-11-21 10:16:53.860 : ---4-->     04.png | 28.04dB
+24-11-21 10:16:53.869 : ---5-->     05.png | 28.94dB
+24-11-21 10:16:53.877 : ---6-->     06.png | 27.99dB
+24-11-21 10:16:53.885 : ---7-->     07.png | 28.40dB
+24-11-21 10:16:53.944 : ---8-->     08.png | 30.70dB
+24-11-21 10:16:53.978 : ---9-->     09.png | 27.38dB
+24-11-21 10:16:54.009 : --10-->     10.png | 29.01dB
+24-11-21 10:16:54.039 : --11-->     11.png | 29.12dB
+24-11-21 10:16:54.068 : --12-->     12.png | 28.61dB
+24-11-21 10:16:54.093 : <epoch:899, iter:     900, Average PSNR : 28.89dB
+
+24-11-21 10:16:59.932 : <epoch:919, iter:     920, lr:1.000e-04> G_loss: 3.114e-02 
+24-11-21 10:17:05.609 : <epoch:939, iter:     940, lr:1.000e-04> G_loss: 3.019e-02 
+24-11-21 10:17:08.483 : Saving the model.
+24-11-21 10:17:08.566 : ---1-->     01.png | 28.89dB
+24-11-21 10:17:08.580 : ---2-->     02.png | 30.90dB
+24-11-21 10:17:08.590 : ---3-->     03.png | 29.21dB
+24-11-21 10:17:08.600 : ---4-->     04.png | 28.14dB
+24-11-21 10:17:08.608 : ---5-->     05.png | 28.91dB
+24-11-21 10:17:08.618 : ---6-->     06.png | 28.08dB
+24-11-21 10:17:08.627 : ---7-->     07.png | 28.55dB
+24-11-21 10:17:08.682 : ---8-->     08.png | 30.89dB
+24-11-21 10:17:08.716 : ---9-->     09.png | 27.45dB
+24-11-21 10:17:08.748 : --10-->     10.png | 29.09dB
+24-11-21 10:17:08.781 : --11-->     11.png | 29.17dB
+24-11-21 10:17:08.813 : --12-->     12.png | 28.64dB
+24-11-21 10:17:08.837 : <epoch:949, iter:     950, Average PSNR : 28.99dB
+
+24-11-21 10:17:11.696 : <epoch:959, iter:     960, lr:1.000e-04> G_loss: 3.186e-02 
+24-11-21 10:17:17.469 : <epoch:979, iter:     980, lr:1.000e-04> G_loss: 3.044e-02 
+24-11-21 10:17:23.120 : <epoch:999, iter:   1,000, lr:1.000e-04> G_loss: 2.960e-02 
+24-11-21 10:17:23.121 : Saving the model.
+24-11-21 10:17:23.203 : ---1-->     01.png | 28.85dB
+24-11-21 10:17:23.216 : ---2-->     02.png | 30.95dB
+24-11-21 10:17:23.226 : ---3-->     03.png | 29.24dB
+24-11-21 10:17:23.236 : ---4-->     04.png | 28.16dB
+24-11-21 10:17:23.245 : ---5-->     05.png | 28.98dB
+24-11-21 10:17:23.253 : ---6-->     06.png | 28.12dB
+24-11-21 10:17:23.261 : ---7-->     07.png | 28.53dB
+24-11-21 10:17:23.325 : ---8-->     08.png | 30.89dB
+24-11-21 10:17:23.358 : ---9-->     09.png | 27.45dB
+24-11-21 10:17:23.390 : --10-->     10.png | 29.10dB
+24-11-21 10:17:23.421 : --11-->     11.png | 29.21dB
+24-11-21 10:17:23.454 : --12-->     12.png | 28.68dB
+24-11-21 10:17:23.480 : <epoch:999, iter:   1,000, Average PSNR : 29.01dB
+
+24-11-21 10:17:29.203 : <epoch:1019, iter:   1,020, lr:1.000e-04> G_loss: 3.141e-02 
+24-11-21 10:17:34.931 : <epoch:1039, iter:   1,040, lr:1.000e-04> G_loss: 2.905e-02 
+24-11-21 10:17:37.790 : Saving the model.
+24-11-21 10:17:37.885 : ---1-->     01.png | 28.79dB
+24-11-21 10:17:37.897 : ---2-->     02.png | 31.11dB
+24-11-21 10:17:37.906 : ---3-->     03.png | 29.21dB
+24-11-21 10:17:37.915 : ---4-->     04.png | 28.07dB
+24-11-21 10:17:37.923 : ---5-->     05.png | 29.04dB
+24-11-21 10:17:37.933 : ---6-->     06.png | 28.17dB
+24-11-21 10:17:37.941 : ---7-->     07.png | 28.55dB
+24-11-21 10:17:37.990 : ---8-->     08.png | 30.91dB
+24-11-21 10:17:38.023 : ---9-->     09.png | 27.46dB
+24-11-21 10:17:38.056 : --10-->     10.png | 29.06dB
+24-11-21 10:17:38.089 : --11-->     11.png | 29.21dB
+24-11-21 10:17:38.120 : --12-->     12.png | 28.74dB
+24-11-21 10:17:38.146 : <epoch:1049, iter:   1,050, Average PSNR : 29.03dB
+
+24-11-21 10:17:40.994 : <epoch:1059, iter:   1,060, lr:1.000e-04> G_loss: 2.978e-02 
+24-11-21 10:17:46.768 : <epoch:1079, iter:   1,080, lr:1.000e-04> G_loss: 2.912e-02 
+24-11-21 10:17:52.496 : <epoch:1099, iter:   1,100, lr:1.000e-04> G_loss: 2.962e-02 
+24-11-21 10:17:52.496 : Saving the model.
+24-11-21 10:17:52.585 : ---1-->     01.png | 28.92dB
+24-11-21 10:17:52.599 : ---2-->     02.png | 31.03dB
+24-11-21 10:17:52.609 : ---3-->     03.png | 29.36dB
+24-11-21 10:17:52.619 : ---4-->     04.png | 28.16dB
+24-11-21 10:17:52.628 : ---5-->     05.png | 29.02dB
+24-11-21 10:17:52.637 : ---6-->     06.png | 28.11dB
+24-11-21 10:17:52.645 : ---7-->     07.png | 28.58dB
+24-11-21 10:17:52.698 : ---8-->     08.png | 31.02dB
+24-11-21 10:17:52.731 : ---9-->     09.png | 27.60dB
+24-11-21 10:17:52.763 : --10-->     10.png | 29.20dB
+24-11-21 10:17:52.796 : --11-->     11.png | 29.26dB
+24-11-21 10:17:52.828 : --12-->     12.png | 28.78dB
+24-11-21 10:17:52.852 : <epoch:1099, iter:   1,100, Average PSNR : 29.09dB
+
+24-11-21 10:17:58.593 : <epoch:1119, iter:   1,120, lr:1.000e-04> G_loss: 3.010e-02 
+24-11-21 10:18:04.355 : <epoch:1139, iter:   1,140, lr:1.000e-04> G_loss: 2.973e-02 
+24-11-21 10:18:07.271 : Saving the model.
+24-11-21 10:18:07.359 : ---1-->     01.png | 28.92dB
+24-11-21 10:18:07.372 : ---2-->     02.png | 31.25dB
+24-11-21 10:18:07.381 : ---3-->     03.png | 29.33dB
+24-11-21 10:18:07.391 : ---4-->     04.png | 28.10dB
+24-11-21 10:18:07.400 : ---5-->     05.png | 28.97dB
+24-11-21 10:18:07.409 : ---6-->     06.png | 27.88dB
+24-11-21 10:18:07.419 : ---7-->     07.png | 28.46dB
+24-11-21 10:18:07.467 : ---8-->     08.png | 31.05dB
+24-11-21 10:18:07.500 : ---9-->     09.png | 27.59dB
+24-11-21 10:18:07.532 : --10-->     10.png | 29.18dB
+24-11-21 10:18:07.564 : --11-->     11.png | 29.25dB
+24-11-21 10:18:07.595 : --12-->     12.png | 28.77dB
+24-11-21 10:18:07.621 : <epoch:1149, iter:   1,150, Average PSNR : 29.06dB
+
+24-11-21 10:18:10.491 : <epoch:1159, iter:   1,160, lr:1.000e-04> G_loss: 3.090e-02 
+24-11-21 10:18:16.183 : <epoch:1179, iter:   1,180, lr:1.000e-04> G_loss: 2.778e-02 
+24-11-21 10:18:21.869 : <epoch:1199, iter:   1,200, lr:1.000e-04> G_loss: 2.880e-02 
+24-11-21 10:18:21.870 : Saving the model.
+24-11-21 10:18:21.963 : ---1-->     01.png | 29.01dB
+24-11-21 10:18:21.975 : ---2-->     02.png | 31.27dB
+24-11-21 10:18:21.984 : ---3-->     03.png | 29.24dB
+24-11-21 10:18:21.996 : ---4-->     04.png | 28.21dB
+24-11-21 10:18:22.006 : ---5-->     05.png | 29.02dB
+24-11-21 10:18:22.016 : ---6-->     06.png | 28.21dB
+24-11-21 10:18:22.024 : ---7-->     07.png | 28.60dB
+24-11-21 10:18:22.079 : ---8-->     08.png | 30.94dB
+24-11-21 10:18:22.111 : ---9-->     09.png | 27.55dB
+24-11-21 10:18:22.144 : --10-->     10.png | 29.21dB
+24-11-21 10:18:22.178 : --11-->     11.png | 29.27dB
+24-11-21 10:18:22.209 : --12-->     12.png | 28.82dB
+24-11-21 10:18:22.230 : <epoch:1199, iter:   1,200, Average PSNR : 29.11dB
+
+24-11-21 10:18:28.060 : <epoch:1219, iter:   1,220, lr:1.000e-04> G_loss: 2.995e-02 
+24-11-21 10:18:33.799 : <epoch:1239, iter:   1,240, lr:1.000e-04> G_loss: 2.902e-02 
+24-11-21 10:18:36.707 : Saving the model.
+24-11-21 10:18:36.796 : ---1-->     01.png | 29.01dB
+24-11-21 10:18:36.809 : ---2-->     02.png | 31.40dB
+24-11-21 10:18:36.818 : ---3-->     03.png | 29.37dB
+24-11-21 10:18:36.829 : ---4-->     04.png | 28.25dB
+24-11-21 10:18:36.838 : ---5-->     05.png | 29.15dB
+24-11-21 10:18:36.848 : ---6-->     06.png | 28.24dB
+24-11-21 10:18:36.857 : ---7-->     07.png | 28.72dB
+24-11-21 10:18:36.910 : ---8-->     08.png | 31.09dB
+24-11-21 10:18:36.943 : ---9-->     09.png | 27.60dB
+24-11-21 10:18:36.974 : --10-->     10.png | 29.23dB
+24-11-21 10:18:37.007 : --11-->     11.png | 29.32dB
+24-11-21 10:18:37.038 : --12-->     12.png | 28.85dB
+24-11-21 10:18:37.060 : <epoch:1249, iter:   1,250, Average PSNR : 29.19dB
+
+24-11-21 10:18:39.956 : <epoch:1259, iter:   1,260, lr:1.000e-04> G_loss: 2.821e-02 
+24-11-21 10:18:45.793 : <epoch:1279, iter:   1,280, lr:1.000e-04> G_loss: 3.040e-02 
+24-11-21 10:18:51.463 : <epoch:1299, iter:   1,300, lr:1.000e-04> G_loss: 3.124e-02 
+24-11-21 10:18:51.463 : Saving the model.
+24-11-21 10:18:51.554 : ---1-->     01.png | 29.00dB
+24-11-21 10:18:51.565 : ---2-->     02.png | 31.18dB
+24-11-21 10:18:51.575 : ---3-->     03.png | 29.45dB
+24-11-21 10:18:51.587 : ---4-->     04.png | 28.28dB
+24-11-21 10:18:51.596 : ---5-->     05.png | 29.11dB
+24-11-21 10:18:51.605 : ---6-->     06.png | 28.16dB
+24-11-21 10:18:51.613 : ---7-->     07.png | 28.70dB
+24-11-21 10:18:51.672 : ---8-->     08.png | 31.15dB
+24-11-21 10:18:51.704 : ---9-->     09.png | 27.66dB
+24-11-21 10:18:51.735 : --10-->     10.png | 29.26dB
+24-11-21 10:18:51.768 : --11-->     11.png | 29.31dB
+24-11-21 10:18:51.802 : --12-->     12.png | 28.88dB
+24-11-21 10:18:51.828 : <epoch:1299, iter:   1,300, Average PSNR : 29.18dB
+
+24-11-21 10:18:57.641 : <epoch:1319, iter:   1,320, lr:1.000e-04> G_loss: 3.236e-02 
+24-11-21 10:19:03.394 : <epoch:1339, iter:   1,340, lr:1.000e-04> G_loss: 2.931e-02 
+24-11-21 10:19:06.164 : Saving the model.
+24-11-21 10:19:06.255 : ---1-->     01.png | 28.98dB
+24-11-21 10:19:06.266 : ---2-->     02.png | 31.42dB
+24-11-21 10:19:06.276 : ---3-->     03.png | 29.38dB
+24-11-21 10:19:06.285 : ---4-->     04.png | 28.30dB
+24-11-21 10:19:06.295 : ---5-->     05.png | 29.17dB
+24-11-21 10:19:06.304 : ---6-->     06.png | 28.21dB
+24-11-21 10:19:06.312 : ---7-->     07.png | 28.63dB
+24-11-21 10:19:06.366 : ---8-->     08.png | 31.13dB
+24-11-21 10:19:06.399 : ---9-->     09.png | 27.58dB
+24-11-21 10:19:06.432 : --10-->     10.png | 29.22dB
+24-11-21 10:19:06.467 : --11-->     11.png | 29.29dB
+24-11-21 10:19:06.499 : --12-->     12.png | 28.81dB
+24-11-21 10:19:06.525 : <epoch:1349, iter:   1,350, Average PSNR : 29.18dB
+
+24-11-21 10:19:09.374 : <epoch:1359, iter:   1,360, lr:1.000e-04> G_loss: 2.887e-02 
+24-11-21 10:19:15.011 : <epoch:1379, iter:   1,380, lr:1.000e-04> G_loss: 3.203e-02 
+24-11-21 10:19:20.782 : <epoch:1399, iter:   1,400, lr:1.000e-04> G_loss: 2.964e-02 
+24-11-21 10:19:20.782 : Saving the model.
+24-11-21 10:19:20.866 : ---1-->     01.png | 28.98dB
+24-11-21 10:19:20.877 : ---2-->     02.png | 31.25dB
+24-11-21 10:19:20.886 : ---3-->     03.png | 29.40dB
+24-11-21 10:19:20.896 : ---4-->     04.png | 28.28dB
+24-11-21 10:19:20.905 : ---5-->     05.png | 29.12dB
+24-11-21 10:19:20.914 : ---6-->     06.png | 28.10dB
+24-11-21 10:19:20.923 : ---7-->     07.png | 28.66dB
+24-11-21 10:19:20.981 : ---8-->     08.png | 31.12dB
+24-11-21 10:19:21.012 : ---9-->     09.png | 27.73dB
+24-11-21 10:19:21.044 : --10-->     10.png | 29.29dB
+24-11-21 10:19:21.077 : --11-->     11.png | 29.31dB
+24-11-21 10:19:21.109 : --12-->     12.png | 28.89dB
+24-11-21 10:19:21.134 : <epoch:1399, iter:   1,400, Average PSNR : 29.18dB
+
+24-11-21 10:19:26.864 : <epoch:1419, iter:   1,420, lr:1.000e-04> G_loss: 3.025e-02 
+24-11-21 10:19:32.582 : <epoch:1439, iter:   1,440, lr:1.000e-04> G_loss: 3.074e-02 
+24-11-21 10:19:35.473 : Saving the model.
+24-11-21 10:19:35.566 : ---1-->     01.png | 29.05dB
+24-11-21 10:19:35.579 : ---2-->     02.png | 31.37dB
+24-11-21 10:19:35.590 : ---3-->     03.png | 29.36dB
+24-11-21 10:19:35.600 : ---4-->     04.png | 28.34dB
+24-11-21 10:19:35.609 : ---5-->     05.png | 29.12dB
+24-11-21 10:19:35.617 : ---6-->     06.png | 28.05dB
+24-11-21 10:19:35.625 : ---7-->     07.png | 28.65dB
+24-11-21 10:19:35.679 : ---8-->     08.png | 31.14dB
+24-11-21 10:19:35.712 : ---9-->     09.png | 27.66dB
+24-11-21 10:19:35.744 : --10-->     10.png | 29.24dB
+24-11-21 10:19:35.775 : --11-->     11.png | 29.32dB
+24-11-21 10:19:35.805 : --12-->     12.png | 28.87dB
+24-11-21 10:19:35.831 : <epoch:1449, iter:   1,450, Average PSNR : 29.18dB
+
+24-11-21 10:19:38.654 : <epoch:1459, iter:   1,460, lr:1.000e-04> G_loss: 2.870e-02 
+24-11-21 10:19:44.361 : <epoch:1479, iter:   1,480, lr:1.000e-04> G_loss: 3.191e-02 
+24-11-21 10:19:49.983 : <epoch:1499, iter:   1,500, lr:1.000e-04> G_loss: 3.066e-02 
+24-11-21 10:19:49.983 : Saving the model.
+24-11-21 10:19:50.084 : ---1-->     01.png | 28.98dB
+24-11-21 10:19:50.096 : ---2-->     02.png | 31.10dB
+24-11-21 10:19:50.107 : ---3-->     03.png | 29.31dB
+24-11-21 10:19:50.116 : ---4-->     04.png | 28.11dB
+24-11-21 10:19:50.125 : ---5-->     05.png | 29.13dB
+24-11-21 10:19:50.133 : ---6-->     06.png | 28.03dB
+24-11-21 10:19:50.141 : ---7-->     07.png | 28.60dB
+24-11-21 10:19:50.198 : ---8-->     08.png | 31.03dB
+24-11-21 10:19:50.231 : ---9-->     09.png | 27.71dB
+24-11-21 10:19:50.263 : --10-->     10.png | 29.28dB
+24-11-21 10:19:50.296 : --11-->     11.png | 29.34dB
+24-11-21 10:19:50.327 : --12-->     12.png | 28.91dB
+24-11-21 10:19:50.349 : <epoch:1499, iter:   1,500, Average PSNR : 29.13dB
+
+24-11-21 10:19:56.115 : <epoch:1519, iter:   1,520, lr:1.000e-04> G_loss: 3.055e-02 
+24-11-21 10:54:48.430 : <epoch:1539, iter:   1,540, lr:1.000e-04> G_loss: 2.793e-02 
+24-11-21 10:54:51.290 : Saving the model.
+24-11-21 10:54:51.376 : ---1-->     01.png | 29.04dB
+24-11-21 10:54:51.388 : ---2-->     02.png | 31.39dB
+24-11-21 10:54:51.397 : ---3-->     03.png | 29.45dB
+24-11-21 10:54:51.409 : ---4-->     04.png | 28.26dB
+24-11-21 10:54:51.421 : ---5-->     05.png | 29.23dB
+24-11-21 10:54:51.431 : ---6-->     06.png | 28.22dB
+24-11-21 10:54:51.439 : ---7-->     07.png | 28.70dB
+24-11-21 10:54:51.491 : ---8-->     08.png | 31.16dB
+24-11-21 10:54:51.524 : ---9-->     09.png | 27.71dB
+24-11-21 10:54:51.559 : --10-->     10.png | 29.27dB
+24-11-21 10:54:51.593 : --11-->     11.png | 29.38dB
+24-11-21 10:54:51.626 : --12-->     12.png | 28.94dB
+24-11-21 10:54:51.653 : <epoch:1549, iter:   1,550, Average PSNR : 29.23dB
+
+24-11-21 10:54:54.559 : <epoch:1559, iter:   1,560, lr:1.000e-04> G_loss: 2.954e-02 
+24-11-21 10:55:00.263 : <epoch:1579, iter:   1,580, lr:1.000e-04> G_loss: 2.859e-02 
+24-11-21 10:55:05.944 : <epoch:1599, iter:   1,600, lr:1.000e-04> G_loss: 2.914e-02 
+24-11-21 10:55:05.944 : Saving the model.
+24-11-21 10:55:06.032 : ---1-->     01.png | 29.06dB
+24-11-21 10:55:06.042 : ---2-->     02.png | 31.38dB
+24-11-21 10:55:06.053 : ---3-->     03.png | 29.43dB
+24-11-21 10:55:06.064 : ---4-->     04.png | 28.33dB
+24-11-21 10:55:06.074 : ---5-->     05.png | 29.19dB
+24-11-21 10:55:06.083 : ---6-->     06.png | 28.25dB
+24-11-21 10:55:06.092 : ---7-->     07.png | 28.65dB
+24-11-21 10:55:06.150 : ---8-->     08.png | 31.13dB
+24-11-21 10:55:06.182 : ---9-->     09.png | 27.71dB
+24-11-21 10:55:06.212 : --10-->     10.png | 29.31dB
+24-11-21 10:55:06.243 : --11-->     11.png | 29.38dB
+24-11-21 10:55:06.274 : --12-->     12.png | 28.94dB
+24-11-21 10:55:06.298 : <epoch:1599, iter:   1,600, Average PSNR : 29.23dB
+
