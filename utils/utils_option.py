@@ -29,7 +29,7 @@ def parse(opt_path, is_train=True):
     with open(opt_path, 'r') as f:
         for line in f:
             line = line.split('//')[0] + '\n'
-            json_str += line
+            json_str += line  #去除json文件中的注释
 
     # ----------------------------------------
     # initialize opt
@@ -58,7 +58,7 @@ def parse(opt_path, is_train=True):
         dataset['scale'] = opt['scale']  # broadcast
         dataset['n_channels'] = opt['n_channels']  # broadcast
         if 'dataroot_H' in dataset and dataset['dataroot_H'] is not None:
-            dataset['dataroot_H'] = os.path.expanduser(dataset['dataroot_H'])
+            dataset['dataroot_H'] = os.path.expanduser(dataset['dataroot_H'])#得到绝对路径
         if 'dataroot_L' in dataset and dataset['dataroot_L'] is not None:
             dataset['dataroot_L'] = os.path.expanduser(dataset['dataroot_L'])
 
@@ -74,7 +74,7 @@ def parse(opt_path, is_train=True):
     opt['path']['log'] = path_task
     opt['path']['options'] = os.path.join(path_task, 'options')
 
-    if is_train:
+    if is_train: 
         opt['path']['models'] = os.path.join(path_task, 'models')
         opt['path']['images'] = os.path.join(path_task, 'images')
     else:  # test
@@ -184,7 +184,7 @@ def find_last_checkpoint(save_dir, net_type='G', pretrained_path=None):
     if file_list:
         iter_exist = []
         for file_ in file_list:
-            iter_current = re.findall(r"(\d+)_{}.pth".format(net_type), file_)
+            iter_current = re.findall(r"(\d+)_{}.pth".format(net_type), file_)#从文件名中匹配并提取符合\d+_G.pth模式的数字部分，\d+：匹配 1个或多个数字（\d 表示数字，+ 表示重复1次或多次）
             iter_exist.append(int(iter_current[0]))
         init_iter = max(iter_exist)
         init_path = os.path.join(save_dir, '{}_{}.pth'.format(init_iter, net_type))
@@ -248,8 +248,9 @@ def dict_to_nonedict(opt):
         return [dict_to_nonedict(sub_opt) for sub_opt in opt]
     else:
         return opt
+#将输入的字典 opt 递归转换为 NoneDict 类型的字典，
+# 同时完全保留原始数据结构（键值关系和嵌套层次），仅改变字典的默认访问行为。
 
-
-class NoneDict(dict):
-    def __missing__(self, key):
+class NoneDict(dict):#继承自 Python 的内置 dict，并通过实现 __missing__ 方法改变了字典的默认行为
+    def __missing__(self, key):#当访问字典中不存在的键时（例如 d[key]），Python 会自动调用 __missing__ 方法。
         return None

@@ -1,11 +1,13 @@
 import os.path
 import math
-import argparse
+import argparse#命令行参数解析：让脚本能够接受用户通过命令行输入的参数（如文件路径、模式开关等）。
+               #自动化帮助文档：根据定义的参数生成 -h/--help 提示。
 import time
 import random
 import numpy as np
 from collections import OrderedDict
-import logging
+import logging#日志记录：替代 print，提供分级（DEBUG/INFO/WARNING等）、多输出（文件/终端）的日志功能。
+              #调试与监控：方便追踪程序运行状态和错误。
 import torch
 from torch.utils.data import DataLoader
 
