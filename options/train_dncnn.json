@@ -74,8 +74,8 @@
     , "G_regularizer_orthstep": null    // unused
     , "G_regularizer_clipstep": null    // unused
 
-    , "checkpoint_test": 50          // for testing
-    , "checkpoint_save": 50          // for saving model
-    , "checkpoint_print": 20           // for print
+    , "checkpoint_test": 5          // for testing
+    , "checkpoint_save": 5         // for saving model
+    , "checkpoint_print": 2          // for print
   }
 }

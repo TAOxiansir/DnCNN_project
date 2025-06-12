@@ -205,9 +205,9 @@ def imread_uint(path, n_channels=3):
 # matlab's imwrite
 # --------------------------------------------
 def imsave(img, img_path):
-    img = np.squeeze(img)
-    if img.ndim == 3:
-        img = img[:, :, [2, 1, 0]]
+    img = np.squeeze(img)#移除数组img中长度为1的冗余维度
+    if img.ndim == 3:#ndim表示数组的维度
+        img = img[:, :, [2, 1, 0]]#将图像的通道顺序从 RGB转换为BGR（仅当图像是3通道时）。
     cv2.imwrite(img_path, img)
 
 def imwrite(img, img_path):
