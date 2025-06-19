@@ -191,7 +191,7 @@ def main():
         # save results
         # ------------------------------------
 
-        util.imsave(img_E, os.path.join(E_path, img_name+ext))
+        util.imsave(img_E, os.path.join(E_path, img_name+'_inference'+ext))
 
     if need_H:
         ave_psnr = sum(test_results['psnr']) / len(test_results['psnr'])
