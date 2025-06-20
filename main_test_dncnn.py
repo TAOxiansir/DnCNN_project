@@ -98,7 +98,7 @@ def main():
     # ----------------------------------------
 
     L_path = os.path.join(args.testsets, args.testset_name) # L_path, for Low-quality images
-    H_path = L_path                               # H_path, for High-quality images
+    H_path = None                               # H_path, for High-quality images
     E_path = os.path.join(args.results, result_name)   # E_path, for Estimated images
     util.mkdir(E_path)
 
@@ -116,8 +116,8 @@ def main():
     # ----------------------------------------
 
     from models.network_dncnn import DnCNN as net
-    model = net(in_nc=n_channels, out_nc=n_channels, nc=64, nb=nb, act_mode='R')
-    # model = net(in_nc=n_channels, out_nc=n_channels, nc=64, nb=nb, act_mode='BR')  # use this if BN is not merged by utils_bnorm.merge_bn(model)
+    #model = net(in_nc=n_channels, out_nc=n_channels, nc=64, nb=nb, act_mode='R')
+    model = net(in_nc=n_channels, out_nc=n_channels, nc=64, nb=nb, act_mode='BR')  # use this if BN is not merged by utils_bnorm.merge_bn(model)
     model.load_state_dict(torch.load(model_path), strict=True)
     model.eval()
     for k, v in model.named_parameters():
