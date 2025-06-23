@@ -82,7 +82,7 @@
     "G_regularizer_clipstep": null,
     "checkpoint_test": 100,
     "checkpoint_save": 50,
-    "checkpoint_print": 100,
+    "checkpoint_print": 50,
     "F_feature_layer": 34,
     "F_weights": 1.0,
     "F_lossfn_type": "l1",
