@@ -32,8 +32,8 @@
     , "test": {
       "name": "test_dataset"            // just name
       , "dataset_type": "plain"         // "dncnn" | "dnpatch" for dncnn,  | "fdncnn" | "ffdnet" | "sr" | "srmd" | "dpsr" | "plain" | "plainpatch"
-      , "dataroot_H": "testsets/BSD68H"  // path of H testing dataset
-      , "dataroot_L": "testsets/BSD68L"              // path of L testing dataset
+      , "dataroot_H": "testsets/EBimagesH"  // path of H testing dataset
+      , "dataroot_L": "testsets/EBimagesL"              // path of L testing dataset
 
       , "sigma": 25                     // 15, 25, 50 for DnCNN | [0, 75] for FFDNet and FDnCNN
       , "sigma_test": 25                // 15, 25, 50 for DnCNN and ffdnet
