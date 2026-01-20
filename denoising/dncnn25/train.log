@@ -2280,3 +2280,343 @@ DnCNN(
 
 25-06-23 23:19:53.692 : Saving the final model.
 25-06-23 23:19:53.702 : End of training.
+26-01-20 12:21:41.482 :   task: dncnn25
+  model: plain
+  gpu_ids: [0, 1]
+  scale: 1
+  n_channels: 1
+  merge_bn: True
+  merge_bn_startpoint: 400000
+  path:[
+    root: denoising
+    pretrained_netG: None
+    task: denoising/dncnn25
+    log: denoising/dncnn25
+    options: denoising/dncnn25/options
+    models: denoising/dncnn25/models
+    images: denoising/dncnn25/images
+  ]
+  datasets:[
+    train:[
+      name: train_dataset
+      dataset_type: plain
+      dataroot_H: trainsets/trainH
+      dataroot_L: trainsets/trainL
+      H_size: 128
+      sigma: 25
+      sigma_test: 25
+      dataloader_shuffle: True
+      dataloader_num_workers: 12
+      dataloader_batch_size: 64
+      phase: train
+      scale: 1
+      n_channels: 1
+    ]
+    test:[
+      name: test_dataset
+      dataset_type: plain
+      dataroot_H: testsets/EBimagesH
+      dataroot_L: testsets/EBimagesL
+      sigma: 25
+      sigma_test: 25
+      phase: test
+      scale: 1
+      n_channels: 1
+    ]
+  ]
+  netG:[
+    net_type: dncnn
+    in_nc: 1
+    out_nc: 1
+    nc: 64
+    nb: 17
+    gc: 32
+    ng: 2
+    reduction: 16
+    act_mode: BR
+    upsample_mode: convtranspose
+    downsample_mode: strideconv
+    init_type: orthogonal
+    init_bn_type: uniform
+    init_gain: 0.2
+    scale: 1
+  ]
+  train:[
+    G_lossfn_type: l1
+    G_lossfn_weight: 1.0
+    G_optimizer_type: adam
+    G_optimizer_lr: 0.0001
+    G_optimizer_clipgrad: None
+    G_scheduler_type: MultiStepLR
+    G_scheduler_milestones: [200000, 400000, 600000, 800000, 1000000, 2000000]
+    G_scheduler_gamma: 0.5
+    G_regularizer_orthstep: None
+    G_regularizer_clipstep: None
+    checkpoint_test: 5000
+    checkpoint_save: 5000
+    checkpoint_print: 500
+    F_feature_layer: 34
+    F_weights: 1.0
+    F_lossfn_type: l1
+    F_use_input_norm: True
+    F_use_range_norm: False
+    G_optimizer_betas: [0.9, 0.999]
+    G_scheduler_restart_weights: 1
+    G_optimizer_wd: 0
+    G_optimizer_reuse: False
+    G_param_strict: True
+    E_param_strict: True
+    E_decay: 0
+  ]
+  opt_path: options/train_dncnn.json
+  is_train: True
+  find_unused_parameters: False
+  use_static_graph: False
+  dist: False
+  num_gpu: 2
+
+26-01-20 12:21:41.482 : Random seed: 1167
+26-01-20 12:21:41.507 : Number of train images: 4,600, iters: 72
+26-01-20 12:21:43.090 : 
+Networks name: DnCNN
+Params number: 557057
+Net structure:
+DnCNN(
+  (model): Sequential(
+    (0): Conv2d(1, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (1): ReLU(inplace=True)
+    (2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (3): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (4): ReLU(inplace=True)
+    (5): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (6): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (7): ReLU(inplace=True)
+    (8): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (9): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (10): ReLU(inplace=True)
+    (11): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (12): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (13): ReLU(inplace=True)
+    (14): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (15): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (16): ReLU(inplace=True)
+    (17): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (18): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (19): ReLU(inplace=True)
+    (20): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (21): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (22): ReLU(inplace=True)
+    (23): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (24): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (25): ReLU(inplace=True)
+    (26): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (27): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (28): ReLU(inplace=True)
+    (29): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (30): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (31): ReLU(inplace=True)
+    (32): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (33): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (34): ReLU(inplace=True)
+    (35): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (36): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (37): ReLU(inplace=True)
+    (38): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (39): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (40): ReLU(inplace=True)
+    (41): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (42): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (43): ReLU(inplace=True)
+    (44): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (45): BatchNorm2d(64, eps=0.0001, momentum=0.9, affine=True, track_running_stats=True)
+    (46): ReLU(inplace=True)
+    (47): Conv2d(64, 1, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  )
+)
+
+26-01-20 12:21:43.156 : 
+ |  mean  |  min   |  max   |  std   || shape               
+ |  0.000 | -0.069 |  0.073 |  0.025 | torch.Size([64, 1, 3, 3]) || model.0.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.0.bias
+ |  0.000 | -0.032 |  0.036 |  0.008 | torch.Size([64, 64, 3, 3]) || model.2.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.2.bias
+ |  0.619 |  0.161 |  0.986 |  0.234 | torch.Size([64]) || model.3.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.3.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.3.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.3.running_var
+ |  0.000 | -0.033 |  0.035 |  0.008 | torch.Size([64, 64, 3, 3]) || model.5.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.5.bias
+ |  0.590 |  0.112 |  0.994 |  0.245 | torch.Size([64]) || model.6.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.6.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.6.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.6.running_var
+ |  0.000 | -0.039 |  0.034 |  0.008 | torch.Size([64, 64, 3, 3]) || model.8.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.8.bias
+ |  0.543 |  0.105 |  0.999 |  0.283 | torch.Size([64]) || model.9.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.9.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.9.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.9.running_var
+ | -0.000 | -0.030 |  0.031 |  0.008 | torch.Size([64, 64, 3, 3]) || model.11.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.11.bias
+ |  0.565 |  0.115 |  0.987 |  0.267 | torch.Size([64]) || model.12.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.12.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.12.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.12.running_var
+ | -0.000 | -0.038 |  0.034 |  0.008 | torch.Size([64, 64, 3, 3]) || model.14.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.14.bias
+ |  0.594 |  0.113 |  0.994 |  0.266 | torch.Size([64]) || model.15.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.15.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.15.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.15.running_var
+ |  0.000 | -0.034 |  0.034 |  0.008 | torch.Size([64, 64, 3, 3]) || model.17.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.17.bias
+ |  0.546 |  0.153 |  0.989 |  0.238 | torch.Size([64]) || model.18.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.18.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.18.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.18.running_var
+ | -0.000 | -0.033 |  0.034 |  0.008 | torch.Size([64, 64, 3, 3]) || model.20.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.20.bias
+ |  0.545 |  0.101 |  1.000 |  0.274 | torch.Size([64]) || model.21.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.21.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.21.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.21.running_var
+ |  0.000 | -0.031 |  0.035 |  0.008 | torch.Size([64, 64, 3, 3]) || model.23.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.23.bias
+ |  0.540 |  0.154 |  0.993 |  0.231 | torch.Size([64]) || model.24.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.24.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.24.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.24.running_var
+ | -0.000 | -0.035 |  0.033 |  0.008 | torch.Size([64, 64, 3, 3]) || model.26.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.26.bias
+ |  0.500 |  0.104 |  0.965 |  0.252 | torch.Size([64]) || model.27.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.27.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.27.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.27.running_var
+ | -0.000 | -0.033 |  0.035 |  0.008 | torch.Size([64, 64, 3, 3]) || model.29.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.29.bias
+ |  0.504 |  0.113 |  0.993 |  0.260 | torch.Size([64]) || model.30.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.30.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.30.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.30.running_var
+ | -0.000 | -0.035 |  0.033 |  0.008 | torch.Size([64, 64, 3, 3]) || model.32.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.32.bias
+ |  0.543 |  0.103 |  0.995 |  0.267 | torch.Size([64]) || model.33.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.33.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.33.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.33.running_var
+ |  0.000 | -0.035 |  0.035 |  0.008 | torch.Size([64, 64, 3, 3]) || model.35.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.35.bias
+ |  0.532 |  0.109 |  0.973 |  0.259 | torch.Size([64]) || model.36.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.36.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.36.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.36.running_var
+ | -0.000 | -0.036 |  0.036 |  0.008 | torch.Size([64, 64, 3, 3]) || model.38.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.38.bias
+ |  0.565 |  0.128 |  0.992 |  0.269 | torch.Size([64]) || model.39.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.39.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.39.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.39.running_var
+ | -0.000 | -0.032 |  0.032 |  0.008 | torch.Size([64, 64, 3, 3]) || model.41.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.41.bias
+ |  0.498 |  0.105 |  0.991 |  0.277 | torch.Size([64]) || model.42.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.42.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.42.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.42.running_var
+ |  0.000 | -0.031 |  0.040 |  0.008 | torch.Size([64, 64, 3, 3]) || model.44.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.44.bias
+ |  0.527 |  0.112 |  0.958 |  0.246 | torch.Size([64]) || model.45.weight
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.45.bias
+ |  0.000 |  0.000 |  0.000 |  0.000 | torch.Size([64]) || model.45.running_mean
+ |  1.000 |  1.000 |  1.000 |  0.000 | torch.Size([64]) || model.45.running_var
+ |  0.000 | -0.031 |  0.021 |  0.008 | torch.Size([1, 64, 3, 3]) || model.47.weight
+ |  0.000 |  0.000 |  0.000 |    nan | torch.Size([1]) || model.47.bias
+
+26-01-20 12:23:01.753 : <epoch:  7, iter:     500, lr:1.000e-04> G_loss: 5.859e-03 
+26-01-20 12:24:19.314 : <epoch: 14, iter:   1,000, lr:1.000e-04> G_loss: 4.855e-03 
+26-01-20 12:25:37.186 : <epoch: 21, iter:   1,500, lr:1.000e-04> G_loss: 5.166e-03 
+26-01-20 12:26:55.742 : <epoch: 28, iter:   2,000, lr:1.000e-04> G_loss: 5.540e-03 
+26-01-20 12:28:14.051 : <epoch: 35, iter:   2,500, lr:1.000e-04> G_loss: 4.982e-03 
+26-01-20 12:29:32.814 : <epoch: 42, iter:   3,000, lr:1.000e-04> G_loss: 5.249e-03 
+26-01-20 12:30:51.407 : <epoch: 49, iter:   3,500, lr:1.000e-04> G_loss: 4.695e-03 
+26-01-20 12:32:10.108 : <epoch: 56, iter:   4,000, lr:1.000e-04> G_loss: 4.328e-03 
+26-01-20 12:33:28.576 : <epoch: 63, iter:   4,500, lr:1.000e-04> G_loss: 4.017e-03 
+26-01-20 12:34:47.265 : <epoch: 70, iter:   5,000, lr:1.000e-04> G_loss: 4.338e-03 
+26-01-20 12:34:47.266 : Saving the model.
+26-01-20 12:34:47.710 : ---1--> test__1.png | 41.66dB
+26-01-20 12:34:47.885 : ---2--> test__10.png | 41.81dB
+26-01-20 12:34:48.073 : ---3--> test__11.png | 41.40dB
+26-01-20 12:34:48.258 : ---4--> test__12.png | 41.41dB
+26-01-20 12:34:48.439 : ---5--> test__13.png | 41.43dB
+26-01-20 12:34:48.602 : ---6--> test__14.png | 41.46dB
+26-01-20 12:34:48.777 : ---7--> test__15.png | 41.50dB
+26-01-20 12:34:48.951 : ---8--> test__16.png | 41.47dB
+26-01-20 12:34:49.106 : ---9--> test__17.png | 41.46dB
+26-01-20 12:34:49.260 : --10--> test__18.png | 41.47dB
+26-01-20 12:34:49.428 : --11--> test__19.png | 41.46dB
+26-01-20 12:34:49.584 : --12--> test__2.png | 41.72dB
+26-01-20 12:34:49.728 : --13--> test__20.png | 41.42dB
+26-01-20 12:34:49.875 : --14--> test__21.png | 41.38dB
+26-01-20 12:34:50.037 : --15--> test__22.png | 41.38dB
+26-01-20 12:34:50.190 : --16--> test__23.png | 41.41dB
+26-01-20 12:34:50.347 : --17--> test__24.png | 41.40dB
+26-01-20 12:34:50.509 : --18--> test__25.png | 41.40dB
+26-01-20 12:34:50.665 : --19--> test__26.png | 41.42dB
+26-01-20 12:34:50.833 : --20--> test__27.png | 41.41dB
+26-01-20 12:34:50.991 : --21--> test__28.png | 41.43dB
+26-01-20 12:34:51.144 : --22--> test__29.png | 41.43dB
+26-01-20 12:34:51.305 : --23--> test__3.png | 41.74dB
+26-01-20 12:34:51.468 : --24--> test__30.png | 41.44dB
+26-01-20 12:34:51.630 : --25--> test__4.png | 41.75dB
+26-01-20 12:34:51.787 : --26--> test__5.png | 41.68dB
+26-01-20 12:34:51.941 : --27--> test__6.png | 41.63dB
+26-01-20 12:34:52.104 : --28--> test__7.png | 41.72dB
+26-01-20 12:34:52.255 : --29--> test__8.png | 41.83dB
+26-01-20 12:34:52.410 : --30--> test__9.png | 41.71dB
+26-01-20 12:34:52.458 : <epoch: 70, iter:   5,000, Average PSNR : 41.53dB
+
+26-01-20 12:36:11.135 : <epoch: 77, iter:   5,500, lr:1.000e-04> G_loss: 4.849e-03 
+26-01-20 12:37:30.058 : <epoch: 84, iter:   6,000, lr:1.000e-04> G_loss: 5.212e-03 
+26-01-20 12:38:48.930 : <epoch: 91, iter:   6,500, lr:1.000e-04> G_loss: 4.664e-03 
+26-01-20 12:40:07.942 : <epoch: 98, iter:   7,000, lr:1.000e-04> G_loss: 4.665e-03 
+26-01-20 12:41:26.961 : <epoch:105, iter:   7,500, lr:1.000e-04> G_loss: 4.067e-03 
+26-01-20 12:42:45.827 : <epoch:112, iter:   8,000, lr:1.000e-04> G_loss: 4.770e-03 
+26-01-20 12:44:04.723 : <epoch:119, iter:   8,500, lr:1.000e-04> G_loss: 4.377e-03 
+26-01-20 12:45:23.427 : <epoch:126, iter:   9,000, lr:1.000e-04> G_loss: 4.374e-03 
+26-01-20 12:46:42.509 : <epoch:133, iter:   9,500, lr:1.000e-04> G_loss: 4.520e-03 
+26-01-20 12:48:01.221 : <epoch:140, iter:  10,000, lr:1.000e-04> G_loss: 4.461e-03 
+26-01-20 12:48:01.221 : Saving the model.
+26-01-20 12:48:01.609 : ---1--> test__1.png | 42.09dB
+26-01-20 12:48:01.772 : ---2--> test__10.png | 42.03dB
+26-01-20 12:48:01.909 : ---3--> test__11.png | 41.64dB
+26-01-20 12:48:02.055 : ---4--> test__12.png | 41.66dB
+26-01-20 12:48:02.189 : ---5--> test__13.png | 41.68dB
+26-01-20 12:48:02.323 : ---6--> test__14.png | 41.67dB
+26-01-20 12:48:02.456 : ---7--> test__15.png | 41.71dB
+26-01-20 12:48:02.590 : ---8--> test__16.png | 41.70dB
+26-01-20 12:48:02.723 : ---9--> test__17.png | 41.70dB
+26-01-20 12:48:02.857 : --10--> test__18.png | 41.71dB
+26-01-20 12:48:02.990 : --11--> test__19.png | 41.67dB
+26-01-20 12:48:03.135 : --12--> test__2.png | 42.11dB
+26-01-20 12:48:03.268 : --13--> test__20.png | 41.66dB
+26-01-20 12:48:03.402 : --14--> test__21.png | 41.70dB
+26-01-20 12:48:03.535 : --15--> test__22.png | 41.71dB
+26-01-20 12:48:03.671 : --16--> test__23.png | 41.71dB
+26-01-20 12:48:03.804 : --17--> test__24.png | 41.71dB
+26-01-20 12:48:03.941 : --18--> test__25.png | 41.66dB
+26-01-20 12:48:04.074 : --19--> test__26.png | 41.73dB
+26-01-20 12:48:04.206 : --20--> test__27.png | 41.72dB
+26-01-20 12:48:04.341 : --21--> test__28.png | 41.74dB
+26-01-20 12:48:04.474 : --22--> test__29.png | 41.72dB
+26-01-20 12:48:04.610 : --23--> test__3.png | 42.05dB
+26-01-20 12:48:04.753 : --24--> test__30.png | 41.76dB
+26-01-20 12:48:04.888 : --25--> test__4.png | 42.11dB
+26-01-20 12:48:05.025 : --26--> test__5.png | 42.07dB
+26-01-20 12:48:05.160 : --27--> test__6.png | 42.08dB
+26-01-20 12:48:05.297 : --28--> test__7.png | 42.08dB
+26-01-20 12:48:05.429 : --29--> test__8.png | 42.04dB
+26-01-20 12:48:05.567 : --30--> test__9.png | 42.09dB
+26-01-20 12:48:05.615 : <epoch:140, iter:  10,000, Average PSNR : 41.82dB
+
+26-01-20 12:49:24.514 : <epoch:147, iter:  10,500, lr:1.000e-04> G_loss: 3.940e-03 
+26-01-20 12:49:48.277 : Saving the final model.
+26-01-20 12:49:48.298 : End of training.
