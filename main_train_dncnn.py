@@ -152,7 +152,7 @@ def main(json_path='options/train_dncnn.json'):
     # ----------------------------------------
     '''
 
-    for epoch in range(300):  # keep running
+    for epoch in range(150):  # keep running
         for i, train_data in enumerate(train_loader):
 
             current_step += 1
