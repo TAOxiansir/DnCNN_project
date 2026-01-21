@@ -1,5 +1,5 @@
 {
-  "task": "dncnn25"  //  root/task/images-models-options
+  "task": "dncnn9"  //  root/task/images-models-options
   , "model": "plain" // "plain"
   , "gpu_ids": [0, 1]
 
@@ -46,7 +46,7 @@
     , "in_nc": 1        // input channel number
     , "out_nc": 1       // ouput channel number
     , "nc": 64          // 64 for "dncnn"
-    , "nb": 17          // 17 for "dncnn", 20 for dncnn3, 16 for "srresnet"
+    , "nb": 9          // 17 for "dncnn", 20 for dncnn3, 16 for "srresnet"
     , "gc": 32          // unused
     , "ng": 2           // unused
     , "reduction" : 16  // unused
