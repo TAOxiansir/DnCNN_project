@@ -23,7 +23,7 @@ def main():
     # ----------------------------------------
     parser = argparse.ArgumentParser()
     parser.add_argument('--model_path', type=str, 
-                        default='denoising/dncnn25/models/10000_G.pth',  # ← 修改为你的模型路径
+                        default='denoising/dncnn9/models/latest_G.pth',  # ← 修改为你的模型路径
                         help='path of trained model')
     parser.add_argument('--testset_L', type=str, 
                         default='testsets/EBimagesL',  # ← 噪声图像文件夹
@@ -32,11 +32,11 @@ def main():
                         default='testsets/EBimagesH',  # ← 干净图像文件夹
                         help='path of clean test images (ground truth)')
     parser.add_argument('--results', type=str, 
-                        default='results/my_dncnn_test',  # ← 结果保存路径
+                        default='results/my_dncnn9_test',  # ← 结果保存路径
                         help='path to save results')
     parser.add_argument('--n_channels', type=int, default=1, 
                         help='1 for grayscale, 3 for color')
-    parser.add_argument('--nb', type=int, default=17, 
+    parser.add_argument('--nb', type=int, default=9, 
                         help='number of conv layers, 17 for dncnn')
     parser.add_argument('--x8', type=bool, default=False, 
                         help='x8 to boost performance')
