@@ -13229,3 +13229,6 @@ results/my_dncnn9_test/test__29_denoised.png
 results/my_dncnn9_test/test__30_denoised.png
 results/my_dncnn9_test/test_results.log
 /home/lt/denoising/KAIR/testsets
+/home/lt/denoising/KAIR/testsets/EBimages/*.png
+/home/lt/denoising/KAIR/testsets/EBimages/EBimage_01.png
+testsets
